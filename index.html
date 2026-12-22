@@ -3,34 +3,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027</title>
+  <title>Happy New Year 2027 ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at top, #1d1629, #09090d 70%);
-      color: #f4f1fa;
-      font-family: Georgia, serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #2b1055, #120524 65%, #07020e);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      position: relative;
+    }
+
+    /* Floating Balloons */
+    .balloon {
+      position: fixed;
+      bottom: -140px;
+      width: 58px;
+      height: 72px;
+      border-radius: 50% 50% 48% 48%;
+      opacity: 0.9;
+      animation: floatUp linear infinite;
+      box-shadow: inset -8px -10px 16px rgba(0,0,0,0.25), 0 0 18px rgba(255,255,255,0.18);
+      z-index: 1;
+    }
+    .balloon::before {
+      content: '';
+      position: absolute;
+      bottom: -48px;
+      left: 50%;
+      width: 1.5px;
+      height: 48px;
+      background: rgba(255,255,255,0.45);
+      transform: translateX(-50%);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-60vh) rotate(5deg); }
+      100% { transform: translateY(-130vh) rotate(-4deg); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      z-index: 10;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Cover Envelope / Intro */
+    .cover {
       text-align: center;
-      padding: 24px;
-    }
-    .card {
-      max-width: 420px;
+      z-index: 5;
       padding: 36px 28px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.03);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      max-width: 90%;
+      width: 360px;
+      transition: transform 0.6s ease, opacity 0.6s ease;
     }
-    h1 { font-size: 2.2rem; margin: 0 0 12px; letter-spacing: 1px; }
-    p { line-height: 1.7; opacity: 0.9; margin: 0; }
+    .cover.hide {
+      transform: scale(0.85) translateY(-20px);
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+    }
+    .cover h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      color: #ffd6e8;
+    }
+    .cover p {
+      font-size: 0.92rem;
+      color: #e4d8f8;
+      margin-bottom: 24px;
+    }
+    .open-btn {
+      padding: 13px 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6fa5, #b06cff);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 111, 165, 0.45);
+      transition: transform 0.2s ease;
+    }
+    .open-btn:active { transform: scale(0.95); }
+
+    /* Open Card */
+    .card {
+      z-index: 6;
+      max-width: 92%;
+      width: 400px;
+      padding: 36px 26px 28px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(35, 15, 65, 0.92), rgba(18, 6, 36, 0.95));
+      border: 1px solid rgba(255, 214, 232, 0.3);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6), 0 0 35px rgba(255, 111, 165, 0.18);
+      text-align: center;
+      transform: scale(0.6) translateY(30px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.7s cubic-bezier(.22,1,.36,1), opacity 0.6s ease;
+      position: absolute;
+    }
+    .card.show {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #ffd6e8, #fff, #e0c3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .message {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: #f3eaff;
+      margin-bottom: 22px;
+      white-space: pre-wrap;
+      outline: none;
+      border-radius: 12px;
+      padding: 8px;
+      transition: background 0.3s;
+    }
+    .message[contenteditable="true"] {
+      background: rgba(255,255,255,0.08);
+      border: 1px dashed rgba(255,214,232,0.5);
+    }
+    .footer-sign {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #ffb8d6;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+    .edit-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Happy New Year 2027</h1>
-    <p>May this chapter bring quiet peace, warmth, and soft beginnings.</p>
+
+  <!-- Intro Cover -->
+  <div class="cover" id="cover">
+    <h2>✨ A Little Surprise ✨</h2>
+    <p>Tap below to open your special New Year 2027 card.</p>
+    <button class="open-btn" onclick="openCard()">Open Card 💌</button>
   </div>
+
+  <!-- Main Wish Card -->
+  <div class="card" id="card">
+    <h1>Happy New Year 2027</h1>
+    <div class="message" id="msg">May this year bring you quiet peace, warm smiles, and endless happiness. You truly deserve the best of everything! ✨🤍</div>
+    <div class="footer-sign">— With lots of warmth</div>
+    <button class="edit-btn" id="editBtn" onclick="toggleEdit()">✏️ Edit Message</button>
+  </div>
+
+  <script>
+    // Balloons generator
+    const colors = ['#ff6fa5', '#b06cff', '#ffd166', '#6ec6ff', '#ff9e7d', '#c792ea'];
+    for (let i = 0; i < 16; i++) {
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      b.style.left = Math.random() * 94 + 'vw';
+      b.style.background = `radial-gradient(circle at 30% 30%, #fff, ${colors[i % colors.length]} 60%)`;
+      b.style.animationDuration = (7 + Math.random() * 6) + 's';
+      b.style.animationDelay = (Math.random() * 5) + 's';
+      b.style.transform = `scale(${0.7 + Math.random() * 0.45})`;
+      document.body.appendChild(b);
+    }
+
+    function openCard() {
+      document.getElementById('cover').classList.add('hide');
+      document.getElementById('card').classList.add('show');
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 65; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+        c.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5500);
+      }
+    }
+
+    function toggleEdit() {
+      const msg = document.getElementById('msg');
+      const btn = document.getElementById('editBtn');
+      const editing = msg.getAttribute('contenteditable') === 'true';
+      if (!editing) {
+        msg.setAttribute('contenteditable', 'true');
+        msg.focus();
+        btn.textContent = '💾 Save Note';
+      } else {
+        msg.setAttribute('contenteditable', 'false');
+        btn.textContent = '✏️ Edit Message';
+      }
+    }
+  </script>
 </body>
 </html>
