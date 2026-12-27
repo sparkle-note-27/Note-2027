@@ -13,7 +13,7 @@
   :root {
     --maroon: #5a1220;
     --maroon-dark: #380912;
-    --maroon-heart: #721828;
+    --maroon-heart: #7a1628;
     --cream-bg: #f6efe2;
     --parchment: #f4ead6;
     --brown-btn: #8c704c;
@@ -34,6 +34,99 @@
     font-family: 'Poppins', sans-serif;
     background: var(--maroon-dark);
     color: var(--ink-black);
+  }
+
+  /* Sound Toggle Button */
+  #sound-toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 120;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 240, 220, 0.35);
+    background: rgba(56, 9, 18, 0.65);
+    color: #fff6ea;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  }
+
+  /* Heart Open & Close Transition Overlay */
+  #heart-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .heart-burst-shape {
+    font-size: 10rem;
+    color: #7d1527;
+    transform: scale(0);
+    opacity: 0;
+    text-shadow: 0 0 40px rgba(190, 40, 68, 0.7);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+  }
+
+  #heart-overlay.opening .heart-burst-shape {
+    transform: scale(18);
+    opacity: 1;
+  }
+
+  #heart-overlay.fade-out .heart-burst-shape {
+    opacity: 0;
+    transform: scale(20);
+  }
+
+  /* Final Heart Ending Screen */
+  #screen-end {
+    background: radial-gradient(circle at 50% 45%, #7a1729 0%, #3a0711 70%, #1d0308 100%);
+    color: #f8efe2;
+    text-align: center;
+  }
+
+  .end-big-heart {
+    font-size: 5.5rem;
+    color: #b51f38;
+    text-shadow: 0 0 35px rgba(210, 45, 75, 0.65);
+    animation: heartBeat 1.5s infinite ease-in-out;
+    margin-bottom: 16px;
+  }
+
+  .end-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.6rem;
+    color: #f9eedf;
+    margin-bottom: 6px;
+  }
+
+  .end-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: rgba(248, 239, 226, 0.8);
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+  }
+
+  .replay-btn {
+    background: transparent;
+    color: #f8efe2;
+    border: 1px solid rgba(248, 239, 226, 0.45);
+    padding: 9px 24px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    letter-spacing: 0.5px;
   }
 
   .screen {
@@ -150,7 +243,7 @@
     transform: translateX(-50%) scale(0.6);
   }
 
-  /* ================= SCREEN 2: FIRST MESSAGE (Static Book-Serif) ================= */
+  /* ================= SCREEN 2: FIRST MESSAGE ================= */
   #screen-letter {
     background: radial-gradient(circle at 50% 35%, #5c1322 0%, #2d060e 100%);
   }
@@ -560,11 +653,22 @@
     margin-bottom: 12px;
   }
 
-  .closing-heart {
-    font-size: 2.2rem;
+  .closing-heart-btn {
+    background: none;
+    border: none;
+    font-size: 2.6rem;
     color: #a81c30;
+    cursor: pointer;
     display: inline-block;
     animation: heartBeat 1.5s infinite ease-in-out;
+  }
+
+  .tap-end-hint {
+    display: block;
+    font-size: 0.72rem;
+    color: #7c6248;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
   }
 
   @keyframes pulseSoft {
@@ -593,9 +697,17 @@
 </head>
 <body>
 
+  <!-- Sound On/Off Button -->
+  <button id="sound-toggle" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+
+  <!-- Heart Open / Close Transition Overlay -->
+  <div id="heart-overlay">
+    <div class="heart-burst-shape">❤</div>
+  </div>
+
   <!-- SCREEN 1: ENVELOPE -->
   <section id="screen-envelope" class="screen active">
-    <p class="env-hint">Tap the seal to open ✨</p>
+    <p class="env-hint">Tap the heart seal to open ✨</p>
     <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
       <div class="env-back"></div>
       <div class="env-flap"></div>
@@ -636,7 +748,7 @@
 
         <p>Happy New Year 2027 once again... You are my favorite blessing, today and always... May this new year bring you endless peace, true happiness, and everything your heart quietly prays for... 🫶🏻🥹🌷💍💌🫠❤️✨🫂</p>
       </div>
-      <button class="btn-pill" onclick="goToScreen('screen-balloons')">Continue ✨</button>
+      <button class="btn-pill" onclick="sfxClick(); goToScreen('screen-balloons')">Continue ✨</button>
     </div>
   </section>
 
@@ -666,7 +778,7 @@
         <span>KHAROOS MONSTER</span>
         <span class="maroon-hearts">❤❤</span>
       </div>
-      <button class="celeb-next-btn" onclick="goToScreen('screen-lock')">Next Surprise →</button>
+      <button class="celeb-next-btn" onclick="sfxClick(); goToScreen('screen-lock')">Next Surprise →</button>
     </div>
   </section>
 
@@ -675,7 +787,7 @@
     <div class="corner-hearts-top">♥ ♥</div>
     <div class="corner-hearts-bottom">♥ ♥</div>
 
-    <svg class="pixel-lock" viewBox="0 0 24 24" onclick="goToScreen('screen-keypad')" xmlns="http://www.w3.org/2000/svg">
+    <svg class="pixel-lock" viewBox="0 0 24 24" onclick="sfxClick(); goToScreen('screen-keypad')" xmlns="http://www.w3.org/2000/svg">
       <path d="M8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#c78a5b" stroke-width="2.2"/>
       <path d="M12 21l-1.2-1.1C6.2 15.8 3.5 13.4 3.5 10.5 3.5 8.1 5.4 6.5 7.7 6.5c1.4 0 2.8.7 3.6 1.8.8-1.1 2.2-1.8 3.6-1.8 2.3 0 4.2 1.6 4.2 4 0 2.9-2.7 5.3-7.3 9.4L12 21z" fill="#f0b284" stroke="#c78a5b" stroke-width="1"/>
       <circle cx="12" cy="12.5" r="1.4" fill="#8f2d38"/>
@@ -730,7 +842,7 @@
 
     <p class="unlocked-status">Correct Passkey ✨</p>
     <p class="unlocked-sub">Here Your Last Message Await..</p>
-    <button class="btn-pill" onclick="goToScreen('screen-message')">View Last Message</button>
+    <button class="btn-pill" onclick="sfxClick(); goToScreen('screen-message')">View Last Message</button>
   </section>
 
   <!-- SCREEN 8: LAST URDU MESSAGE -->
@@ -774,12 +886,119 @@
           <p>اور میرے دل میں آپ کی جگہ۔۔۔🫀</p>
           <p>ہمیشہ ویسی ہی رہے گی۔۔۔ بے لوث، پاک، اور سب سے خاص۔۔۔🫠🫶🏻🫂❤️💍🌷✨🌏</p>
         </div>
-        <div class="closing-heart">❤</div>
+        <button class="closing-heart-btn" onclick="triggerHeartEnd()">❤</button>
+        <span class="tap-end-hint">Tap the heart</span>
       </div>
     </div>
   </section>
 
+  <!-- SCREEN 9: HEART ENDING -->
+  <section id="screen-end" class="screen">
+    <div class="end-big-heart">❤</div>
+    <div class="end-text">The End</div>
+    <div class="end-sub">Happy New Year 2027 · Always Yours</div>
+    <button class="replay-btn" onclick="replayCard()">Replay ↺</button>
+  </section>
+
 <script>
+  // ================= WEB AUDIO SOUND & BACKGROUND TUNE ENGINE =================
+  let audioCtx = null;
+  let soundEnabled = true;
+  let bgInterval = null;
+  let bgStep = 0;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playTone(freq, duration, type = 'sine', volume = 0.08, delay = 0) {
+    if (!soundEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.05);
+  }
+
+  // Soft romantic music-box melody loop
+  const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 493.88, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 523.25];
+  function startBgTune() {
+    if (bgInterval) return;
+    ensureAudio();
+    bgInterval = setInterval(() => {
+      if (!soundEnabled) return;
+      const note = melody[bgStep % melody.length];
+      playTone(note, 1.35, 'triangle', 0.032);
+      if (bgStep % 4 === 0) {
+        playTone(note / 2, 2.2, 'sine', 0.024);
+      }
+      bgStep++;
+    }, 680);
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) ensureAudio();
+  }
+
+  function sfxClick() {
+    ensureAudio();
+    playTone(620, 0.12, 'sine', 0.06);
+  }
+
+  function sfxPop() {
+    ensureAudio();
+    playTone(280, 0.09, 'triangle', 0.12);
+    playTone(520, 0.07, 'sine', 0.07, 0.03);
+  }
+
+  function sfxUnlock() {
+    ensureAudio();
+    playTone(523.25, 0.25, 'sine', 0.08, 0);
+    playTone(659.25, 0.25, 'sine', 0.08, 0.1);
+    playTone(783.99, 0.45, 'sine', 0.09, 0.2);
+  }
+
+  function sfxWrong() {
+    ensureAudio();
+    playTone(220, 0.16, 'sawtooth', 0.045, 0);
+    playTone(185, 0.22, 'sawtooth', 0.045, 0.14);
+  }
+
+  function sfxFirework() {
+    playTone(740 + Math.random() * 260, 0.18, 'sine', 0.025);
+  }
+
+  // ================= HEART OPEN / CLOSE TRANSITION =================
+  function heartTransition(targetScreenId) {
+    const overlay = document.getElementById('heart-overlay');
+    overlay.classList.remove('fade-out');
+    overlay.classList.add('opening');
+    playTone(392, 0.5, 'sine', 0.07, 0);
+    playTone(523.25, 0.65, 'triangle', 0.06, 0.12);
+
+    setTimeout(() => {
+      goToScreen(targetScreenId);
+      overlay.classList.add('fade-out');
+      setTimeout(() => {
+        overlay.classList.remove('opening', 'fade-out');
+      }, 650);
+    }, 620);
+  }
+
   function goToScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
@@ -788,15 +1007,21 @@
     }
   }
 
+  // Screen 1: Envelope open with Heart Transition + Start Background Tune
   function openEnvelope() {
+    ensureAudio();
+    startBgTune();
+    sfxUnlock();
     const env = document.getElementById('envelope');
     env.classList.add('open');
-    setTimeout(() => goToScreen('screen-letter'), 750);
+    setTimeout(() => heartTransition('screen-letter'), 550);
   }
 
+  // Screen 3: Balloons pop
   let poppedCount = 0;
   function popBalloon(el) {
     if (el.classList.contains('popped')) return;
+    sfxPop();
     el.classList.add('popped');
     poppedCount++;
     if (poppedCount === 5) {
@@ -804,6 +1029,7 @@
     }
   }
 
+  // Screen 6: Keypad Logic (2027)
   let enteredCode = "";
   const CORRECT_CODE = "2027";
   const displayEl = document.getElementById('code-display');
@@ -813,14 +1039,17 @@
   }
 
   function pressKey(num) {
+    sfxClick();
     if (enteredCode.length >= 4) return;
     enteredCode += num;
     updateDisplay();
 
     if (enteredCode.length === 4) {
       if (enteredCode === CORRECT_CODE) {
+        sfxUnlock();
         setTimeout(() => goToScreen('screen-unlocked'), 320);
       } else {
+        sfxWrong();
         displayEl.classList.add('shake');
         setTimeout(() => {
           displayEl.classList.remove('shake');
@@ -832,15 +1061,34 @@
   }
 
   function backspaceKey() {
+    sfxClick();
     enteredCode = enteredCode.slice(0, -1);
     updateDisplay();
   }
 
   function clearKey() {
+    sfxClick();
     enteredCode = "";
     updateDisplay();
   }
 
+  // Screen 8 -> End with Heart Close
+  function triggerHeartEnd() {
+    sfxUnlock();
+    heartTransition('screen-end');
+  }
+
+  function replayCard() {
+    sfxClick();
+    poppedCount = 0;
+    enteredCode = "";
+    updateDisplay();
+    document.querySelectorAll('.balloon').forEach(b => b.classList.remove('popped'));
+    document.getElementById('envelope').classList.remove('open');
+    heartTransition('screen-envelope');
+  }
+
+  // Screen 4: Warm Gold/Skin Fireworks
   let fwStarted = false;
   function startFireworks() {
     if (fwStarted) return;
@@ -854,6 +1102,7 @@
     const colors = ['#d4a459', '#f5d79b', '#c68e4d', '#fff0cf', '#b57b3d'];
 
     function burst(x, y) {
+      sfxFirework();
       for (let i = 0; i < 36; i++) {
         const angle = (Math.PI * 2 * i) / 36;
         const speed = 1.2 + Math.random() * 2.8;
@@ -869,6 +1118,7 @@
     }
 
     setInterval(() => {
+      if (!document.getElementById('screen-celebration').classList.contains('active')) return;
       burst(
         Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
         Math.random() * canvas.height * 0.55 + canvas.height * 0.1
