@@ -697,8 +697,13 @@
 </head>
 <body>
 
+  <!-- Background Song Slot: Tu Mera Hamdard -->
+  <audio id="bg-song" loop preload="auto">
+    <source src="tu-mera-hamdard.mp3" type="audio/mpeg">
+  </audio>
+
   <!-- Sound On/Off Button -->
-  <button id="sound-toggle" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+  <button id="sound-toggle" onclick="toggleSound()" title="Toggle Music">🔊</button>
 
   <!-- Heart Open / Close Transition Overlay -->
   <div id="heart-overlay">
@@ -748,7 +753,7 @@
 
         <p>Happy New Year 2027 once again... You are my favorite blessing, today and always... May this new year bring you endless peace, true happiness, and everything your heart quietly prays for... 🫶🏻🥹🌷💍💌🫠❤️✨🫂</p>
       </div>
-      <button class="btn-pill" onclick="sfxClick(); goToScreen('screen-balloons')">Continue ✨</button>
+      <button class="btn-pill" onclick="goToScreen('screen-balloons')">Continue ✨</button>
     </div>
   </section>
 
@@ -778,7 +783,7 @@
         <span>KHAROOS MONSTER</span>
         <span class="maroon-hearts">❤❤</span>
       </div>
-      <button class="celeb-next-btn" onclick="sfxClick(); goToScreen('screen-lock')">Next Surprise →</button>
+      <button class="celeb-next-btn" onclick="goToScreen('screen-lock')">Next Surprise →</button>
     </div>
   </section>
 
@@ -787,7 +792,7 @@
     <div class="corner-hearts-top">♥ ♥</div>
     <div class="corner-hearts-bottom">♥ ♥</div>
 
-    <svg class="pixel-lock" viewBox="0 0 24 24" onclick="sfxClick(); goToScreen('screen-keypad')" xmlns="http://www.w3.org/2000/svg">
+    <svg class="pixel-lock" viewBox="0 0 24 24" onclick="goToScreen('screen-keypad')" xmlns="http://www.w3.org/2000/svg">
       <path d="M8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#c78a5b" stroke-width="2.2"/>
       <path d="M12 21l-1.2-1.1C6.2 15.8 3.5 13.4 3.5 10.5 3.5 8.1 5.4 6.5 7.7 6.5c1.4 0 2.8.7 3.6 1.8.8-1.1 2.2-1.8 3.6-1.8 2.3 0 4.2 1.6 4.2 4 0 2.9-2.7 5.3-7.3 9.4L12 21z" fill="#f0b284" stroke="#c78a5b" stroke-width="1"/>
       <circle cx="12" cy="12.5" r="1.4" fill="#8f2d38"/>
@@ -842,7 +847,7 @@
 
     <p class="unlocked-status">Correct Passkey ✨</p>
     <p class="unlocked-sub">Here Your Last Message Await..</p>
-    <button class="btn-pill" onclick="sfxClick(); goToScreen('screen-message')">View Last Message</button>
+    <button class="btn-pill" onclick="goToScreen('screen-message')">View Last Message</button>
   </section>
 
   <!-- SCREEN 8: LAST URDU MESSAGE -->
@@ -901,94 +906,30 @@
   </section>
 
 <script>
-  // ================= WEB AUDIO SOUND & BACKGROUND TUNE ENGINE =================
-  let audioCtx = null;
+  const bgSong = document.getElementById('bg-song');
   let soundEnabled = true;
-  let bgInterval = null;
-  let bgStep = 0;
 
-  function ensureAudio() {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-  }
-
-  function playTone(freq, duration, type = 'sine', volume = 0.08, delay = 0) {
-    if (!soundEnabled || !audioCtx) return;
-    const now = audioCtx.currentTime + delay;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + duration + 0.05);
-  }
-
-  // Soft romantic music-box melody loop
-  const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 493.88, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 523.25];
-  function startBgTune() {
-    if (bgInterval) return;
-    ensureAudio();
-    bgInterval = setInterval(() => {
-      if (!soundEnabled) return;
-      const note = melody[bgStep % melody.length];
-      playTone(note, 1.35, 'triangle', 0.032);
-      if (bgStep % 4 === 0) {
-        playTone(note / 2, 2.2, 'sine', 0.024);
-      }
-      bgStep++;
-    }, 680);
+  function startBgSong() {
+    if (!bgSong || !soundEnabled) return;
+    bgSong.volume = 0.35;
+    bgSong.play().catch(() => {});
   }
 
   function toggleSound() {
     soundEnabled = !soundEnabled;
     document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
-    if (soundEnabled) ensureAudio();
+    if (!bgSong) return;
+    if (soundEnabled) {
+      bgSong.play().catch(() => {});
+    } else {
+      bgSong.pause();
+    }
   }
 
-  function sfxClick() {
-    ensureAudio();
-    playTone(620, 0.12, 'sine', 0.06);
-  }
-
-  function sfxPop() {
-    ensureAudio();
-    playTone(280, 0.09, 'triangle', 0.12);
-    playTone(520, 0.07, 'sine', 0.07, 0.03);
-  }
-
-  function sfxUnlock() {
-    ensureAudio();
-    playTone(523.25, 0.25, 'sine', 0.08, 0);
-    playTone(659.25, 0.25, 'sine', 0.08, 0.1);
-    playTone(783.99, 0.45, 'sine', 0.09, 0.2);
-  }
-
-  function sfxWrong() {
-    ensureAudio();
-    playTone(220, 0.16, 'sawtooth', 0.045, 0);
-    playTone(185, 0.22, 'sawtooth', 0.045, 0.14);
-  }
-
-  function sfxFirework() {
-    playTone(740 + Math.random() * 260, 0.18, 'sine', 0.025);
-  }
-
-  // ================= HEART OPEN / CLOSE TRANSITION =================
   function heartTransition(targetScreenId) {
     const overlay = document.getElementById('heart-overlay');
     overlay.classList.remove('fade-out');
     overlay.classList.add('opening');
-    playTone(392, 0.5, 'sine', 0.07, 0);
-    playTone(523.25, 0.65, 'triangle', 0.06, 0.12);
 
     setTimeout(() => {
       goToScreen(targetScreenId);
@@ -1007,21 +948,16 @@
     }
   }
 
-  // Screen 1: Envelope open with Heart Transition + Start Background Tune
   function openEnvelope() {
-    ensureAudio();
-    startBgTune();
-    sfxUnlock();
+    startBgSong();
     const env = document.getElementById('envelope');
     env.classList.add('open');
     setTimeout(() => heartTransition('screen-letter'), 550);
   }
 
-  // Screen 3: Balloons pop
   let poppedCount = 0;
   function popBalloon(el) {
     if (el.classList.contains('popped')) return;
-    sfxPop();
     el.classList.add('popped');
     poppedCount++;
     if (poppedCount === 5) {
@@ -1029,7 +965,6 @@
     }
   }
 
-  // Screen 6: Keypad Logic (2027)
   let enteredCode = "";
   const CORRECT_CODE = "2027";
   const displayEl = document.getElementById('code-display');
@@ -1039,17 +974,14 @@
   }
 
   function pressKey(num) {
-    sfxClick();
     if (enteredCode.length >= 4) return;
     enteredCode += num;
     updateDisplay();
 
     if (enteredCode.length === 4) {
       if (enteredCode === CORRECT_CODE) {
-        sfxUnlock();
         setTimeout(() => goToScreen('screen-unlocked'), 320);
       } else {
-        sfxWrong();
         displayEl.classList.add('shake');
         setTimeout(() => {
           displayEl.classList.remove('shake');
@@ -1061,25 +993,20 @@
   }
 
   function backspaceKey() {
-    sfxClick();
     enteredCode = enteredCode.slice(0, -1);
     updateDisplay();
   }
 
   function clearKey() {
-    sfxClick();
     enteredCode = "";
     updateDisplay();
   }
 
-  // Screen 8 -> End with Heart Close
   function triggerHeartEnd() {
-    sfxUnlock();
     heartTransition('screen-end');
   }
 
   function replayCard() {
-    sfxClick();
     poppedCount = 0;
     enteredCode = "";
     updateDisplay();
@@ -1088,7 +1015,6 @@
     heartTransition('screen-envelope');
   }
 
-  // Screen 4: Warm Gold/Skin Fireworks
   let fwStarted = false;
   function startFireworks() {
     if (fwStarted) return;
@@ -1102,7 +1028,6 @@
     const colors = ['#d4a459', '#f5d79b', '#c68e4d', '#fff0cf', '#b57b3d'];
 
     function burst(x, y) {
-      sfxFirework();
       for (let i = 0; i < 36; i++) {
         const angle = (Math.PI * 2 * i) / 36;
         const speed = 1.2 + Math.random() * 2.8;
