@@ -1,1078 +1,835 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Happy New Year 2027 - Kharoos Monster</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
-<style>
-  :root {
-    --maroon: #5a1220;
-    --maroon-dark: #380912;
-    --maroon-heart: #7a1628;
-    --cream-bg: #f6efe2;
-    --parchment: #f4ead6;
-    --brown-btn: #8c704c;
-    --ink-black: #17120f;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    font-family: 'Poppins', sans-serif;
-    background: var(--maroon-dark);
-    color: var(--ink-black);
-  }
-
-  /* Sound Toggle Button */
-  #sound-toggle {
-    position: fixed;
-    top: 14px;
-    right: 14px;
-    z-index: 120;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 240, 220, 0.35);
-    background: rgba(56, 9, 18, 0.65);
-    color: #fff6ea;
-    font-size: 1.05rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
-  }
-
-  /* Heart Open & Close Transition Overlay */
-  #heart-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-
-  .heart-burst-shape {
-    font-size: 10rem;
-    color: #7d1527;
-    transform: scale(0);
-    opacity: 0;
-    text-shadow: 0 0 40px rgba(190, 40, 68, 0.7);
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-  }
-
-  #heart-overlay.opening .heart-burst-shape {
-    transform: scale(18);
-    opacity: 1;
-  }
-
-  #heart-overlay.fade-out .heart-burst-shape {
-    opacity: 0;
-    transform: scale(20);
-  }
-
-  /* Final Heart Ending Screen */
-  #screen-end {
-    background: radial-gradient(circle at 50% 45%, #7a1729 0%, #3a0711 70%, #1d0308 100%);
-    color: #f8efe2;
-    text-align: center;
-  }
-
-  .end-big-heart {
-    font-size: 5.5rem;
-    color: #b51f38;
-    text-shadow: 0 0 35px rgba(210, 45, 75, 0.65);
-    animation: heartBeat 1.5s infinite ease-in-out;
-    margin-bottom: 16px;
-  }
-
-  .end-text {
-    font-family: 'Great Vibes', cursive;
-    font-size: 2.6rem;
-    color: #f9eedf;
-    margin-bottom: 6px;
-  }
-
-  .end-sub {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15rem;
-    color: rgba(248, 239, 226, 0.8);
-    letter-spacing: 1px;
-    margin-bottom: 28px;
-  }
-
-  .replay-btn {
-    background: transparent;
-    color: #f8efe2;
-    border: 1px solid rgba(248, 239, 226, 0.45);
-    padding: 9px 24px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    cursor: pointer;
-    letter-spacing: 0.5px;
-  }
-
-  .screen {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.8s ease, transform 0.8s ease;
-    padding: 18px;
-    overflow: hidden;
-  }
-
-  .screen.active {
-    opacity: 1;
-    pointer-events: auto;
-    z-index: 10;
-  }
-
-  /* ================= SCREEN 1: ENVELOPE ================= */
-  #screen-envelope {
-    background: radial-gradient(circle at 50% 40%, #6b1627 0%, #3d0a14 65%, #23040a 100%);
-  }
-
-  .env-hint {
-    color: rgba(246, 239, 226, 0.88);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.25rem;
-    letter-spacing: 1px;
-    margin-bottom: 28px;
-    animation: pulseSoft 2s infinite ease-in-out;
-  }
-
-  .envelope-wrap {
-    position: relative;
-    width: 290px;
-    height: 195px;
-    cursor: pointer;
-    perspective: 1000px;
-    transition: transform 0.35s ease;
-  }
-
-  .envelope-wrap:active {
-    transform: scale(0.97);
-  }
-
-  .env-back {
-    position: absolute;
-    inset: 0;
-    background: #efe3cb;
-    border-radius: 6px;
-    box-shadow: 0 22px 45px rgba(0,0,0,0.55);
-    border: 1px solid rgba(140, 112, 76, 0.3);
-  }
-
-  .env-flap {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-    border-left: 145px solid transparent;
-    border-right: 145px solid transparent;
-    border-top: 108px solid #e5d5b7;
-    transform-origin: top center;
-    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 4;
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
-  }
-
-  .env-front {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(145deg, transparent 49.5%, #e8d9bc 50%) bottom left/50% 100% no-repeat,
-      linear-gradient(215deg, transparent 49.5%, #e8d9bc 50%) bottom right/50% 100% no-repeat;
-    border-radius: 6px;
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  .wax-seal {
-    position: absolute;
-    top: 86px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 56px;
-    height: 56px;
-    background: radial-gradient(circle at 35% 35%, #8f1d32, #4d0a16);
-    border-radius: 50%;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #f6efe2;
-    font-size: 1.5rem;
-    box-shadow: 0 5px 14px rgba(0,0,0,0.45), inset 0 2px 4px rgba(255,255,255,0.22);
-    border: 2px solid #751526;
-    transition: opacity 0.4s ease, transform 0.4s ease;
-  }
-
-  .envelope-wrap.open .env-flap {
-    transform: rotateX(180deg);
-    z-index: 1;
-  }
-
-  .envelope-wrap.open .wax-seal {
-    opacity: 0;
-    transform: translateX(-50%) scale(0.6);
-  }
-
-  /* ================= SCREEN 2: FIRST MESSAGE ================= */
-  #screen-letter {
-    background: radial-gradient(circle at 50% 35%, #5c1322 0%, #2d060e 100%);
-  }
-
-  .parchment-card {
-    background: linear-gradient(160deg, #faf4e6 0%, #f1e5cd 100%);
-    max-width: 365px;
-    width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 30px 22px;
-    border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.52), inset 0 0 0 1px rgba(140, 112, 76, 0.28);
-    text-align: center;
-    position: relative;
-  }
-
-  .first-message-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.12rem;
-    line-height: 1.72;
-    color: #241a14;
-    text-align: center;
-    margin-bottom: 24px;
-  }
-
-  .first-message-text p {
-    margin-bottom: 13px;
-  }
-
-  .first-message-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--maroon);
-    margin-bottom: 16px !important;
-    line-height: 1.5;
-  }
-
-  .btn-pill {
-    background: var(--brown-btn);
-    color: #fffaf0;
-    border: none;
-    padding: 11px 28px;
-    border-radius: 999px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.4px;
-    cursor: pointer;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.22);
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-
-  .btn-pill:active {
-    transform: scale(0.95);
-    background: #735a3b;
-  }
-
-  /* ================= SCREEN 3: 5 BALLOONS ================= */
-  #screen-balloons {
-    background: radial-gradient(circle at 50% 25%, #fdf8ee 0%, #f2e6d0 65%, #e6d5b8 100%);
-  }
-
-  .balloon-header {
-    position: absolute;
-    top: 9%;
-    text-align: center;
-    padding: 0 20px;
-    z-index: 3;
-  }
-
-  .balloon-header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.45rem;
-    color: var(--maroon);
-    margin-bottom: 4px;
-  }
-
-  .balloon-header p {
-    font-size: 0.85rem;
-    color: #6b5640;
-  }
-
-  .balloons-stage {
-    position: relative;
-    width: 100%;
-    max-width: 380px;
-    height: 360px;
-    margin-top: 40px;
-  }
-
-  .balloon {
-    position: absolute;
-    width: 68px;
-    height: 82px;
-    border-radius: 50% 50% 46% 46%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.35rem;
-    cursor: pointer;
-    box-shadow: inset -6px -10px 14px rgba(0,0,0,0.08), 0 10px 20px rgba(0,0,0,0.1);
-    animation: floatBalloon 3.4s ease-in-out infinite;
-    transition: transform 0.25s ease, opacity 0.25s ease;
-  }
-
-  .balloon::after {
-    content: "";
-    position: absolute;
-    bottom: -48px;
-    left: 50%;
-    width: 1.5px;
-    height: 50px;
-    background: rgba(110, 86, 62, 0.45);
-    transform: translateX(-50%);
-  }
-
-  .balloon .tap-label {
-    position: absolute;
-    bottom: -66px;
-    font-size: 0.68rem;
-    color: #7c6248;
-    white-space: nowrap;
-    letter-spacing: 0.5px;
-  }
-
-  .balloon.popped {
-    transform: scale(1.6) !important;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .b1 { background: #f6d1d8; left: 8%; top: 18%; animation-delay: 0s; }
-  .b2 { background: #f7e3b5; left: 32%; top: 5%; animation-delay: 0.5s; }
-  .b3 { background: #d5e5d8; left: 56%; top: 20%; animation-delay: 1s; }
-  .b4 { background: #dfd3ea; left: 76%; top: 6%; animation-delay: 1.4s; }
-  .b5 { background: #f5d8c3; left: 42%; top: 44%; animation-delay: 0.8s; }
-
-  /* ================= SCREEN 4: CELEBRATION ================= */
-  #screen-celebration {
-    background:
-      radial-gradient(circle at 20% 25%, rgba(255, 224, 150, 0.45) 0%, transparent 32%),
-      radial-gradient(circle at 80% 30%, rgba(244, 198, 130, 0.4) 0%, transparent 35%),
-      radial-gradient(circle at 50% 75%, rgba(255, 232, 185, 0.5) 0%, transparent 40%),
-      linear-gradient(180deg, #f3e4c9 0%, #e7cfa8 50%, #f5ebd8 100%);
-  }
-
-  #fireworks-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .celebration-content {
-    position: relative;
-    z-index: 3;
-    text-align: center;
-    color: #0d0b0a;
-    padding: 0 18px;
-  }
-
-  .hny-script {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(3rem, 11vw, 4.1rem);
-    color: #0e0b09;
-    line-height: 1.1;
-    text-shadow: 0 2px 12px rgba(255, 236, 195, 0.7);
-  }
-
-  .hny-divider {
-    width: 72%;
-    height: 1.5px;
-    background: #14100d;
-    margin: 8px auto 10px;
-    opacity: 0.85;
-  }
-
-  .hny-year {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.8rem, 10vw, 3.6rem);
-    font-weight: 600;
-    color: #0e0b09;
-    letter-spacing: 6px;
-    line-height: 1;
-  }
-
-  .hny-name {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.15rem, 4.8vw, 1.55rem);
-    font-weight: 600;
-    letter-spacing: 2.5px;
-    color: #110d0b;
-    margin-top: 14px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    flex-wrap: wrap;
-  }
-
-  .maroon-hearts {
-    color: var(--maroon-heart);
-    font-size: 1.25rem;
-  }
-
-  .celeb-next-btn {
-    margin-top: 34px;
-    background: var(--maroon);
-    color: #faf3e6;
-    border: none;
-    padding: 11px 28px;
-    border-radius: 999px;
-    font-size: 0.88rem;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(90, 18, 32, 0.35);
-    animation: pulseSoft 2.2s infinite ease-in-out;
-  }
-
-  /* ================= CREAM WATERCOLOR-HEART BG (Screens 5, 6, 7) ================= */
-  .cream-heart-bg {
-    background:
-      radial-gradient(rgba(130, 92, 62, 0.04) 1px, transparent 0) 0 0/12px 12px,
-      linear-gradient(180deg, #faf3e6 0%, #f4ead8 100%);
-  }
-
-  .corner-hearts-top {
-    position: absolute;
-    top: 22px;
-    right: 22px;
-    font-size: 1.5rem;
-    color: #a67b56;
-    opacity: 0.78;
-    transform: rotate(12deg);
-    pointer-events: none;
-  }
-
-  .corner-hearts-bottom {
-    position: absolute;
-    bottom: 24px;
-    left: 22px;
-    font-size: 1.5rem;
-    color: #a67b56;
-    opacity: 0.78;
-    transform: rotate(-10deg);
-    pointer-events: none;
-  }
-
-  .pixel-lock {
-    width: 82px;
-    height: 82px;
-    cursor: pointer;
-    filter: drop-shadow(0 6px 12px rgba(140, 100, 62, 0.2));
-    transition: transform 0.2s ease;
-    margin-bottom: 12px;
-  }
-
-  .pixel-lock:active {
-    transform: scale(0.92);
-  }
-
-  .lock-prompt {
-    font-size: 0.88rem;
-    color: #5c4b3a;
-    text-align: center;
-  }
-
-  .keypad-title {
-    font-size: 0.9rem;
-    color: #4f4032;
-    text-align: center;
-    max-width: 260px;
-    line-height: 1.45;
-    margin-bottom: 14px;
-  }
-
-  .code-display {
-    font-size: 0.95rem;
-    letter-spacing: 4px;
-    color: #7c6956;
-    min-height: 28px;
-    margin-bottom: 16px;
-    text-align: center;
-  }
-
-  .code-display.shake {
-    animation: shakeX 0.35s ease;
-    color: var(--maroon);
-  }
-
-  .keypad-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 66px);
-    gap: 11px;
-    justify-content: center;
-  }
-
-  .key-btn {
-    height: 46px;
-    background: rgba(255, 255, 255, 0.82);
-    border: 1px solid rgba(140, 112, 76, 0.18);
-    border-radius: 10px;
-    font-size: 1.05rem;
-    color: #4a3c2f;
-    cursor: pointer;
-    box-shadow: 0 3px 8px rgba(100, 76, 52, 0.08);
-  }
-
-  .key-btn:active {
-    background: #efe3cf;
-    transform: scale(0.94);
-  }
-
-  .unlocked-status {
-    font-size: 0.9rem;
-    color: #5a4938;
-    margin-bottom: 4px;
-  }
-
-  .unlocked-sub {
-    font-style: italic;
-    font-size: 0.82rem;
-    color: #7a6652;
-    margin-bottom: 22px;
-  }
-
-  /* ================= SCREEN 8: LAST URDU MESSAGE PAGE ================= */
-  #screen-message {
-    background:
-      repeating-linear-gradient(
-        90deg,
-        rgba(255, 240, 200, 0.22) 0px,
-        rgba(255, 240, 200, 0.22) 2px,
-        transparent 2px,
-        transparent 16px
-      ),
-      radial-gradient(circle at 25% 20%, rgba(255, 245, 210, 0.8) 0%, transparent 35%),
-      radial-gradient(circle at 75% 65%, rgba(255, 232, 175, 0.75) 0%, transparent 40%),
-      linear-gradient(180deg, #b99768 0%, #d8bd91 45%, #ebd8b7 100%);
-  }
-
-  .message-page {
-    position: relative;
-    width: 100%;
-    max-width: 360px;
-    max-height: 85vh;
-    overflow-y: auto;
-    background-color: #f3e8d4;
-    border-radius: 14px;
-    padding: 32px 22px 30px;
-    box-shadow: 0 22px 50px rgba(68, 48, 22, 0.35), inset 0 0 0 1px rgba(160, 128, 86, 0.25);
-  }
-
-  .page-hearts-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    border-radius: 14px;
-    filter: blur(1.3px);
-    opacity: 0.42;
-    z-index: 1;
-  }
-
-  .mini-h {
-    position: absolute;
-    color: var(--maroon-heart);
-    font-size: 1rem;
-  }
-
-  .lined-content {
-    position: relative;
-    z-index: 2;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 41px,
-      rgba(130, 102, 72, 0.16) 42px
-    );
-    padding-top: 4px;
-    text-align: center;
-  }
-
-  .urdu-heading {
-    font-family: 'Noto Nastaliq Urdu', serif;
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: #120e0b;
-    margin-bottom: 16px;
-    line-height: 2.1;
-  }
-
-  .urdu-body {
-    font-family: 'Noto Nastaliq Urdu', serif;
-    font-size: 0.98rem;
-    line-height: 2.48;
-    color: #120e0b;
-    direction: rtl;
-    margin-bottom: 20px;
-  }
-
-  .urdu-body p {
-    margin-bottom: 12px;
-  }
-
-  .closing-heart-btn {
-    background: none;
-    border: none;
-    font-size: 2.6rem;
-    color: #a81c30;
-    cursor: pointer;
-    display: inline-block;
-    animation: heartBeat 1.5s infinite ease-in-out;
-  }
-
-  .tap-end-hint {
-    display: block;
-    font-size: 0.72rem;
-    color: #7c6248;
-    margin-top: 2px;
-    letter-spacing: 0.5px;
-  }
-
-  @keyframes pulseSoft {
-    0%, 100% { opacity: 0.78; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.03); }
-  }
-
-  @keyframes floatBalloon {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-14px); }
-  }
-
-  @keyframes shakeX {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-7px); }
-    75% { transform: translateX(7px); }
-  }
-
-  @keyframes heartBeat {
-    0%, 100% { transform: scale(1); }
-    15% { transform: scale(1.18); }
-    30% { transform: scale(1); }
-    45% { transform: scale(1.12); }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --maroon-bg: url('258175e0d8cf9ba4687d4d3accc746e0.jpg');
+      --envelope-img: url('e355b5b63d61b4cd80fad15850fa12dc.jpg');
+      --letter-img: url('4c81dced6a86323498c3f4e911ad845a.jpg');
+      --balloon-bg: url('9fa1a873c80f8b46e8d53f17d1afa73a.jpg');
+      --curtain-bg: url('544df221267145c255ef2f5c9e584681.jpg');
+      --lock-bg: url('e62081a20daaa124f5e6e9e281766507.jpg');
+      --end-bg: url('01ede42f5964718916604de48d5a4b77.jpg');
+      --end-page: url('9715c64cca3f8f8519a42e1d803a5e33.jpg');
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1b060a;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #161210;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      transform: scale(1.03);
+      overflow: hidden;
+    }
+
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* 1. Red Heart Intro */
+    #screen-intro {
+      background: radial-gradient(circle at center, #4c0d18 0%, #22060b 75%);
+      cursor: pointer;
+    }
+
+    .intro-heart {
+      font-size: clamp(86px, 24vw, 130px);
+      color: #d91e36;
+      filter: drop-shadow(0 0 28px rgba(217, 30, 54, 0.75));
+      animation: heartbeat 1.45s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .intro-hint {
+      margin-top: 18px;
+      color: #f6e7e2;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.16); }
+      60% { transform: scale(0.97); }
+    }
+
+    /* 2. Envelope on Maroon Rose BG */
+    #screen-envelope {
+      background: var(--maroon-bg) center/cover no-repeat;
+      padding: 20px;
+    }
+
+    .envelope-wrap {
+      width: min(92vw, 430px);
+      aspect-ratio: 4 / 3;
+      background: var(--envelope-img) center/cover no-repeat;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-wrap:active { transform: scale(0.97); }
+
+    .envelope-label {
+      margin-top: 18px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(25, 6, 10, 0.72);
+      color: #f6e8e2;
+      font-size: 15px;
+      border: 1px solid rgba(255, 224, 212, 0.25);
+    }
+
+    /* 3. Letter 1 */
+    #screen-letter {
+      background: var(--maroon-bg) center/cover no-repeat;
+      padding: 16px;
+    }
+
+    .letter-paper {
+      width: min(94vw, 450px);
+      height: min(88vh, 760px);
+      background: var(--letter-img) center/cover no-repeat;
+      border-radius: 14px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow-y: auto;
+      padding: 66px 34px 74px 78px;
+    }
+
+    .letter-text {
+      color: #14110f;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(16.5px, 4.1vw, 19.5px);
+      line-height: 1.85;
+      white-space: pre-line;
+      text-align: left;
+      text-shadow: 0 1px 0 rgba(255, 250, 242, 0.55);
+    }
+
+    .btn-next {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 24px auto 0;
+      padding: 11px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 17, 15, 0.35);
+      background: rgba(246, 232, 214, 0.92);
+      color: #14110f;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    /* 4. Balloons */
+    #screen-balloons {
+      background: var(--balloon-bg) center/cover no-repeat;
+      filter: sepia(0.28) brightness(1.03) saturate(0.88);
+    }
+
+    .balloon-field {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .balloon {
+      position: absolute;
+      width: clamp(74px, 20vw, 102px);
+      aspect-ratio: 1 / 1.18;
+      border-radius: 50% 50% 46% 46%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(32px, 8.5vw, 44px);
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset -10px -12px 20px rgba(0, 0, 0, 0.12), 0 14px 24px rgba(0, 0, 0, 0.16);
+      animation: floatBalloon 3.4s ease-in-out infinite;
+      transition: transform 0.22s ease, opacity 0.25s ease;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 1.5px;
+      height: 115px;
+      background: rgba(88, 66, 54, 0.55);
+      transform: translateX(-50%);
+    }
+
+    .balloon.popped {
+      transform: scale(1.45);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes floatBalloon {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-16px) rotate(2deg); }
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* 5. Celebration */
+    #screen-celebration {
+      background: var(--curtain-bg) center/cover no-repeat;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .celeb-box {
+      position: relative;
+      z-index: 2;
+      color: #0d0b0a;
+      padding: 24px 16px;
+    }
+
+    .celeb-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(46px, 12.5vw, 76px);
+      line-height: 1.1;
+      color: #0d0b0a;
+    }
+
+    .celeb-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(46px, 12vw, 74px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border-bottom: 2px solid #0d0b0a;
+      display: inline-block;
+      padding: 0 18px 4px;
+      margin-top: 2px;
+      color: #0d0b0a;
+    }
+
+    .celeb-name {
+      margin-top: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 7.8vw, 48px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0d0b0a;
+    }
+
+    /* 6. Lock Screen */
+    #screen-lock {
+      background: var(--lock-bg) center/cover no-repeat;
+      padding: 20px;
+    }
+
+    .lock-panel {
+      width: min(92vw, 390px);
+      background: rgba(248, 238, 223, 0.72);
+      backdrop-filter: blur(4px);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(68, 45, 30, 0.16);
+    }
+
+    .pixel-lock {
+      font-size: 54px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .lock-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: #5c4636;
+      margin-bottom: 14px;
+    }
+
+    .code-display {
+      width: 190px;
+      margin: 0 auto 16px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(255, 252, 247, 0.92);
+      border: 1px solid rgba(110, 84, 62, 0.28);
+      font-size: 22px;
+      letter-spacing: 0.35em;
+      color: #4d392b;
+      min-height: 46px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid rgba(110, 84, 62, 0.18);
+      background: #ffffff;
+      color: #5c4636;
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(68, 45, 30, 0.08);
+    }
+
+    .key-btn:active { transform: scale(0.95); }
+
+    .unlocked-box {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .unlocked-box.show { display: block; }
+
+    .unlocked-sub {
+      font-size: 17px;
+      color: #6b5342;
+      margin-bottom: 16px;
+    }
+
+    /* 7. Last Urdu Message + Heart End */
+    #screen-end {
+      background: var(--end-bg) center/cover no-repeat;
+      padding: 16px;
+    }
+
+    .end-page {
+      width: min(94vw, 450px);
+      height: min(88vh, 760px);
+      position: relative;
+      border-radius: 18px;
+      overflow-y: auto;
+      padding: 36px 26px 40px;
+      box-shadow: 0 24px 60px rgba(45, 25, 15, 0.28);
+      background: rgba(244, 228, 206, 0.84);
+    }
+
+    .end-page::before {
+      content: "";
+      position: sticky;
+      inset: 0;
+      display: block;
+      margin: -36px -26px -100%;
+      height: 100%;
+      background: var(--end-page) center/cover no-repeat;
+      filter: blur(2.6px) sepia(0.32) brightness(1.06);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .urdu-lines {
+      position: relative;
+      z-index: 2;
+      direction: rtl;
+      text-align: center;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: clamp(16.5px, 4.2vw, 20px);
+      line-height: 2.35;
+      color: #14110f;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 44px,
+        rgba(20, 17, 15, 0.14) 45px
+      );
+      white-space: pre-line;
+    }
+
+    .end-heart-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .end-heart {
+      font-size: 62px;
+      color: #9e1b2d;
+      cursor: pointer;
+      display: inline-block;
+      animation: heartbeat 1.7s ease-in-out infinite;
+    }
+
+    .replay-note {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #3d2c24;
+    }
+  </style>
 </head>
 <body>
+  <canvas id="fx-canvas"></canvas>
 
-  <!-- Background Song Slot: Tu Mera Hamdard -->
-  <audio id="bg-song" loop preload="auto">
-    <source src="tu-mera-hamdard.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- Sound On/Off Button -->
-  <button id="sound-toggle" onclick="toggleSound()" title="Toggle Music">🔊</button>
-
-  <!-- Heart Open / Close Transition Overlay -->
-  <div id="heart-overlay">
-    <div class="heart-burst-shape">❤</div>
-  </div>
-
-  <!-- SCREEN 1: ENVELOPE -->
-  <section id="screen-envelope" class="screen active">
-    <p class="env-hint">Tap the heart seal to open ✨</p>
-    <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
-      <div class="env-back"></div>
-      <div class="env-flap"></div>
-      <div class="env-front"></div>
-      <div class="wax-seal">♥</div>
-    </div>
+  <!-- 1. Red Heart Intro -->
+  <section id="screen-intro" class="screen active" onclick="startFromHeart()">
+    <div class="intro-heart">♥</div>
+    <div class="intro-hint">Tap the heart</div>
   </section>
 
-  <!-- SCREEN 2: FIRST MESSAGE -->
+  <!-- 2. Vintage Envelope -->
+  <section id="screen-envelope" class="screen">
+    <div class="envelope-wrap" onclick="openEnvelope()"></div>
+    <div class="envelope-label">Tap the envelope to open</div>
+  </section>
+
+  <!-- 3. First Message Letter -->
   <section id="screen-letter" class="screen">
-    <div class="parchment-card">
-      <div class="first-message-text">
-        <p class="first-message-heading">Happy New Year 2027...🥳🎉... JAAN E JAHAN...♥✨</p>
-
-        <p>Kuch log zindagi mein aatey hain aur waqt ke sath dhundhla jatey hain, lekin ap wo haseen ehsaas hain joo har guzartey din ke sath dil mein aur bhi gehra hota jata hai...🫠🫀... Naya saal shurou hone wala hai, aur is naye safar mein ager mere paas koi sab se khoobsurat khuwahish hai, to wo sirf apki khushi, apka sukoon aur apka sath hai...🥹🫂</p>
-
-        <p>Ap sirf meri pasand nahi hain janem, ap meri rooh ka wo sukoon hain jis ke bagair har khushi adhoori lagti hai...😐🥀</p>
-
-        <p>Saal badal jate hain, waqt ki raftar badal jati hai...👀</p>
-
-        <p>Par ap se jurri har baat dil ko aur bhi sukoon de jati hai...🥹</p>
-
-        <p>Dua hai 2027 apke liye wo saari khushiyan le aaye...🤌🏻</p>
-
-        <p>Jin ki khuwahish apki aankhein khamoshi se karti hain...🫠🫀</p>
-
-        <p>Apki aik muskurahat mere purey din ki thakan mita deti hai... Chahey din kitna bhi mushkil kyun na ho, apka khyaal aatey hi dil ko ajeeb si tasalli mil jaati hai...🥹❤ Mein hamesha Allah pak se yahi dua karti hon ke naya saal apke liye kamyabiyon ke darwaze kholey, apki zindagi se har gham aur pareshani ko dour kar de, aur apke chehrey ki ye pyaari si muskurahat hamesha salamat rakhe...🤲🏻🥰</p>
-
-        <p>Ap ho to har subah mein aik naya noor hai...🌝</p>
-
-        <p>Apke naam se hi mera har gham dour hai...🤌🏻</p>
-
-        <p>Naya saal mubarak ho uss anmol shakhs ko...👉🏻👈🏻😗</p>
-
-        <p>Jis ki wafa aur mohabbat pe mujhey sab se zyada guroor hai...🥹💗</p>
-
-        <p>Chahey hamarey darmiyan kitni bhi doriyan hon ya zindagi ki kitni bhi masroofiyat, meri duaon mein hamesha sab se pehley apka naam hi rahey ga... Ap hamesha khush rahein, aabad rahein, aur apna buhut zyadaaaaaaa khyaal rakhein... Kion ke ap kisi ke liye bohat zyada khaas hain...🫠🫀🫂</p>
-
-        <p>Happy New Year 2027 once again... You are my favorite blessing, today and always... May this new year bring you endless peace, true happiness, and everything your heart quietly prays for... 🫶🏻🥹🌷💍💌🫠❤️✨🫂</p>
+    <div class="letter-paper">
+      <div id="first-message" class="letter-text"></div>
+      <div style="text-align:center;">
+        <button class="btn-next" onclick="goToBalloons()">Next</button>
       </div>
-      <button class="btn-pill" onclick="goToScreen('screen-balloons')">Continue ✨</button>
     </div>
   </section>
 
-  <!-- SCREEN 3: 5 BALLOONS -->
+  <!-- 4. Balloons -->
   <section id="screen-balloons" class="screen">
-    <div class="balloon-header">
-      <h2>Pop All 5 Balloons</h2>
-      <p>Tap each one to unlock the celebration</p>
-    </div>
-    <div class="balloons-stage">
-      <div class="balloon b1" onclick="popBalloon(this)">😊<span class="tap-label">tap tap</span></div>
-      <div class="balloon b2" onclick="popBalloon(this)">🥰<span class="tap-label">tap tap</span></div>
-      <div class="balloon b3" onclick="popBalloon(this)">✨<span class="tap-label">tap tap</span></div>
-      <div class="balloon b4" onclick="popBalloon(this)">🤍<span class="tap-label">tap tap</span></div>
-      <div class="balloon b5" onclick="popBalloon(this)">😌<span class="tap-label">tap tap</span></div>
-    </div>
+    <div id="balloon-field" class="balloon-field"></div>
   </section>
 
-  <!-- SCREEN 4: CELEBRATION -->
-  <section id="screen-celebration" class="screen">
-    <canvas id="fireworks-canvas"></canvas>
-    <div class="celebration-content">
-      <div class="hny-script">Happy New Year</div>
-      <div class="hny-divider"></div>
-      <div class="hny-year">2027</div>
-      <div class="hny-name">
-        <span>KHAROOS MONSTER</span>
-        <span class="maroon-hearts">❤❤</span>
-      </div>
-      <button class="celeb-next-btn" onclick="goToScreen('screen-lock')">Next Surprise →</button>
+  <!-- 5. Celebration -->
+  <section id="screen-celebration" class="screen" onclick="goToLock()">
+    <div class="celeb-box">
+      <div class="celeb-script">Happy New Year</div>
+      <div class="celeb-year">2027</div>
+      <div class="celeb-name">KHAROOS MONSTER</div>
     </div>
   </section>
 
-  <!-- SCREEN 5: LOCK -->
-  <section id="screen-lock" class="screen cream-heart-bg">
-    <div class="corner-hearts-top">♥ ♥</div>
-    <div class="corner-hearts-bottom">♥ ♥</div>
-
-    <svg class="pixel-lock" viewBox="0 0 24 24" onclick="goToScreen('screen-keypad')" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#c78a5b" stroke-width="2.2"/>
-      <path d="M12 21l-1.2-1.1C6.2 15.8 3.5 13.4 3.5 10.5 3.5 8.1 5.4 6.5 7.7 6.5c1.4 0 2.8.7 3.6 1.8.8-1.1 2.2-1.8 3.6-1.8 2.3 0 4.2 1.6 4.2 4 0 2.9-2.7 5.3-7.3 9.4L12 21z" fill="#f0b284" stroke="#c78a5b" stroke-width="1"/>
-      <circle cx="12" cy="12.5" r="1.4" fill="#8f2d38"/>
-      <rect x="11.4" y="13.2" width="1.2" height="2.4" fill="#8f2d38"/>
-    </svg>
-
-    <p class="lock-prompt">Tap the lock to continue ✨</p>
-  </section>
-
-  <!-- SCREEN 6: KEYPAD -->
-  <section id="screen-keypad" class="screen cream-heart-bg">
-    <div class="corner-hearts-top">♥ ♥</div>
-    <div class="corner-hearts-bottom">♥ ♥</div>
-
-    <svg class="pixel-lock" style="width:68px;height:68px;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#c78a5b" stroke-width="2.2"/>
-      <path d="M12 21l-1.2-1.1C6.2 15.8 3.5 13.4 3.5 10.5 3.5 8.1 5.4 6.5 7.7 6.5c1.4 0 2.8.7 3.6 1.8.8-1.1 2.2-1.8 3.6-1.8 2.3 0 4.2 1.6 4.2 4 0 2.9-2.7 5.3-7.3 9.4L12 21z" fill="#f0b284" stroke="#c78a5b" stroke-width="1"/>
-      <circle cx="12" cy="12.5" r="1.4" fill="#8f2d38"/>
-      <rect x="11.4" y="13.2" width="1.2" height="2.4" fill="#8f2d38"/>
-    </svg>
-
-    <p class="keypad-title">Enter next year number to unlock the last message</p>
-    <div class="code-display" id="code-display">Enter Code</div>
-
-    <div class="keypad-grid">
-      <button class="key-btn" onclick="pressKey('1')">1</button>
-      <button class="key-btn" onclick="pressKey('2')">2</button>
-      <button class="key-btn" onclick="pressKey('3')">3</button>
-      <button class="key-btn" onclick="pressKey('4')">4</button>
-      <button class="key-btn" onclick="pressKey('5')">5</button>
-      <button class="key-btn" onclick="pressKey('6')">6</button>
-      <button class="key-btn" onclick="pressKey('7')">7</button>
-      <button class="key-btn" onclick="pressKey('8')">8</button>
-      <button class="key-btn" onclick="pressKey('9')">9</button>
-      <button class="key-btn" onclick="backspaceKey()">⌫</button>
-      <button class="key-btn" onclick="pressKey('0')">0</button>
-      <button class="key-btn" onclick="clearKey()">C</button>
-    </div>
-  </section>
-
-  <!-- SCREEN 7: UNLOCKED -->
-  <section id="screen-unlocked" class="screen cream-heart-bg">
-    <div class="corner-hearts-top">♥ ♥</div>
-    <div class="corner-hearts-bottom">♥ ♥</div>
-
-    <svg class="pixel-lock" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 9V6a4 4 0 0 1 7.6-1.6" fill="none" stroke="#c78a5b" stroke-width="2.2" transform="rotate(-12 10 6)"/>
-      <path d="M12 21l-1.2-1.1C6.2 15.8 3.5 13.4 3.5 10.5 3.5 8.1 5.4 6.5 7.7 6.5c1.4 0 2.8.7 3.6 1.8.8-1.1 2.2-1.8 3.6-1.8 2.3 0 4.2 1.6 4.2 4 0 2.9-2.7 5.3-7.3 9.4L12 21z" fill="#f0b284" stroke="#c78a5b" stroke-width="1"/>
-      <circle cx="12" cy="12.5" r="1.4" fill="#8f2d38"/>
-      <rect x="11.4" y="13.2" width="1.2" height="2.4" fill="#8f2d38"/>
-    </svg>
-
-    <p class="unlocked-status">Correct Passkey ✨</p>
-    <p class="unlocked-sub">Here Your Last Message Await..</p>
-    <button class="btn-pill" onclick="goToScreen('screen-message')">View Last Message</button>
-  </section>
-
-  <!-- SCREEN 8: LAST URDU MESSAGE -->
-  <section id="screen-message" class="screen">
-    <div class="message-page">
-      <div class="page-hearts-bg">
-        <span class="mini-h" style="top:5%; left:7%;">♡</span>
-        <span class="mini-h" style="top:8%; right:12%;">♥</span>
-        <span class="mini-h" style="top:22%; left:14%;">✦</span>
-        <span class="mini-h" style="top:28%; right:8%;">♡</span>
-        <span class="mini-h" style="top:46%; left:6%;">♥</span>
-        <span class="mini-h" style="top:54%; right:10%;">✦</span>
-        <span class="mini-h" style="top:70%; left:10%;">♡</span>
-        <span class="mini-h" style="top:76%; right:9%;">♥</span>
-        <span class="mini-h" style="bottom:8%; left:22%;">♡</span>
-        <span class="mini-h" style="bottom:6%; right:20%;">♡</span>
+  <!-- 6. Lock Screen -->
+  <section id="screen-lock" class="screen">
+    <div class="lock-panel">
+      <div id="lock-state-initial">
+        <div class="pixel-lock" onclick="showKeypad()">🔒</div>
+        <div class="lock-title">Tap the lock to continue</div>
       </div>
 
-      <div class="lined-content">
-        <div class="urdu-heading">آخری پیغام</div>
-        <div class="urdu-body">
-          <p>سال بدلتے رہیں گے، موسم آتے جاتے رہیں گے۔۔۔👀</p>
-          <p>وقت کے دھارے میں بہت کچھ پیچھے چھوٹ جائے گا۔۔۔🤧</p>
-          <p>مگر دل کے اس خاموش اور خوبصورت کونے میں۔۔۔🫠</p>
-          <p>جہاں آپ کا نام اور آپ کی یادیں بسی ہیں۔۔۔🤌🏻</p>
-          <p>وہاں نہ کبھی خزاں آئے گی، نہ کبھی وقت کی گرد جمے گی۔۔۔🥹🍂✨</p>
-
-          <p>دنیا کی اس بھاگ دوڑ میں جب کبھی تھکن ہونے لگے۔۔۔🙂</p>
-          <p>یا جب کسی کی باتیں آپ کا دل دکھا دیں۔۔۔❤️‍🩹</p>
-          <p>تو بس اتنا یاد رکھیے گا کہ کہیں دور کوئی ایک دل ایسا ہے۔۔۔🤌🏻</p>
-          <p>جو آپ کی خاموشیوں کو بھی سمجھتا ہے۔۔۔🫂</p>
-          <p>اور ہر سجدے میں آپ کے لیے صرف سکون مانگتا ہے۔۔۔🥹🫀</p>
-
-          <p>دعا ہے کہ آنے والا ہر لمحہ آپ کے لیے خوشی کی نئی کرن بن کر آئے۔۔۔😘</p>
-          <p>آپ کی آنکھوں میں کبھی کسی غم کی نمی نہ ہو۔۔۔🫠</p>
-          <p>ہر ادھورا خواب آپ کا پورا ہو جائے۔۔۔🤌🏻</p>
-          <p>اور ہر وہ چیز جو آپ کے دل کو سکون دے۔<br>وہ بے شمار ہو کر آپ کے حصے میں آ جائے۔۔۔❤🥹</p>
-
-          <p>سال بدلیں گے، تاریخیں بدلیں گی۔۔۔🤧</p>
-          <p>مگر میری دعاؤں میں آپ کا مقام۔۔۔🤌🏻</p>
-          <p>اور میرے دل میں آپ کی جگہ۔۔۔🫀</p>
-          <p>ہمیشہ ویسی ہی رہے گی۔۔۔ بے لوث، پاک، اور سب سے خاص۔۔۔🫠🫶🏻🫂❤️💍🌷✨🌏</p>
+      <div id="lock-state-keypad" style="display:none;">
+        <div class="pixel-lock">🔐</div>
+        <div class="lock-title">Enter next year number to unlock last message</div>
+        <div id="code-display" class="code-display"></div>
+        <div class="keypad">
+          <button class="key-btn" onclick="pressKey('1')">1</button>
+          <button class="key-btn" onclick="pressKey('2')">2</button>
+          <button class="key-btn" onclick="pressKey('3')">3</button>
+          <button class="key-btn" onclick="pressKey('4')">4</button>
+          <button class="key-btn" onclick="pressKey('5')">5</button>
+          <button class="key-btn" onclick="pressKey('6')">6</button>
+          <button class="key-btn" onclick="pressKey('7')">7</button>
+          <button class="key-btn" onclick="pressKey('8')">8</button>
+          <button class="key-btn" onclick="pressKey('9')">9</button>
+          <button class="key-btn" onclick="backspaceKey()">⌫</button>
+          <button class="key-btn" onclick="pressKey('0')">0</button>
+          <button class="key-btn" onclick="clearCode()">C</button>
         </div>
-        <button class="closing-heart-btn" onclick="triggerHeartEnd()">❤</button>
-        <span class="tap-end-hint">Tap the heart</span>
+      </div>
+
+      <div id="lock-state-unlocked" class="unlocked-box">
+        <div class="pixel-lock">🔓</div>
+        <div class="unlocked-sub">Here your last message await</div>
+        <button class="btn-next" onclick="goToEnd()">View last message</button>
       </div>
     </div>
   </section>
 
-  <!-- SCREEN 9: HEART ENDING -->
+  <!-- 7. Last Message + Heart Ending -->
   <section id="screen-end" class="screen">
-    <div class="end-big-heart">❤</div>
-    <div class="end-text">The End</div>
-    <div class="end-sub">Happy New Year 2027 · Always Yours</div>
-    <button class="replay-btn" onclick="replayCard()">Replay ↺</button>
+    <div class="end-page">
+      <div id="second-message" class="urdu-lines"></div>
+      <div class="end-heart-wrap">
+        <div class="end-heart" onclick="replayCard()">♥</div>
+        <div class="replay-note">Happy New Year 2027 · Tap heart to replay</div>
+      </div>
+    </div>
   </section>
 
-<script>
-  const bgSong = document.getElementById('bg-song');
-  let soundEnabled = true;
+  <script>
+    const FIRST_MSG = `Happy New Year 2027...🥳🎉... JAAN E JAHAN...♥✨
 
-  function startBgSong() {
-    if (!bgSong || !soundEnabled) return;
-    bgSong.volume = 0.35;
-    bgSong.play().catch(() => {});
-  }
+Kuch log zindagi mein aatey hain aur waqt ke sath dhundhla jatey hain, lekin ap wo haseen ehsaas hain joo har guzartey din ke sath dil mein aur bhi gehra hota jata hai...🫠🫀... Naya saal shurou hone wala hai, aur is naye safar mein ager mere paas koi sab se khoobsurat khuwahish hai, to wo sirf apki khushi, apka sukoon aur apka sath hai...🥹🫂
 
-  function toggleSound() {
-    soundEnabled = !soundEnabled;
-    document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
-    if (!bgSong) return;
-    if (soundEnabled) {
-      bgSong.play().catch(() => {});
-    } else {
-      bgSong.pause();
-    }
-  }
+Ap sirf meri pasand nahi hain janem, ap meri rooh ka wo sukoon hain jis ke bagair har khushi adhoori lagti hai...😐🥀
 
-  function heartTransition(targetScreenId) {
-    const overlay = document.getElementById('heart-overlay');
-    overlay.classList.remove('fade-out');
-    overlay.classList.add('opening');
+Saal badal jate hain, waqt ki raftar badal jati hai...👀
 
-    setTimeout(() => {
-      goToScreen(targetScreenId);
-      overlay.classList.add('fade-out');
-      setTimeout(() => {
-        overlay.classList.remove('opening', 'fade-out');
-      }, 650);
-    }, 620);
-  }
+Par ap se jurri har baat dil ko aur bhi sukoon de jati hai...🥹
 
-  function goToScreen(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    if (id === 'screen-celebration') {
-      startFireworks();
-    }
-  }
+Dua hai 2027 apke liye wo saari khushiyan le aaye...🤌🏻
 
-  function openEnvelope() {
-    startBgSong();
-    const env = document.getElementById('envelope');
-    env.classList.add('open');
-    setTimeout(() => heartTransition('screen-letter'), 550);
-  }
+Jin ki khuwahish apki aankhein khamoshi se karti hain...🫠🫀
 
-  let poppedCount = 0;
-  function popBalloon(el) {
-    if (el.classList.contains('popped')) return;
-    el.classList.add('popped');
-    poppedCount++;
-    if (poppedCount === 5) {
-      setTimeout(() => goToScreen('screen-celebration'), 650);
-    }
-  }
+Apki aik muskurahat mere purey din ki thakan mita deti hai... Chahey din kitna bhi mushkil kyun na ho, apka khyaal aatey hi dil ko ajeeb si tasalli mil jaati hai...🥹❤ Mein hamesha Allah pak se yahi dua karti hon ke naya saal apke liye kamyabiyon ke darwaze kholey, apki zindagi se har gham aur pareshani ko dour kar de, aur apke chehrey ki ye pyaari si muskurahat hamesha salamat rakhe...🤲🏻🥰
 
-  let enteredCode = "";
-  const CORRECT_CODE = "2027";
-  const displayEl = document.getElementById('code-display');
+Ap ho to har subah mein aik naya noor hai...🌝
 
-  function updateDisplay() {
-    displayEl.textContent = enteredCode.length ? enteredCode : "Enter Code";
-  }
+Apke naam se hi mera har gham dour hai...🤌🏻
 
-  function pressKey(num) {
-    if (enteredCode.length >= 4) return;
-    enteredCode += num;
-    updateDisplay();
+Naya saal mubarak ho uss anmol shakhs ko...👉🏻👈🏻😗
 
-    if (enteredCode.length === 4) {
-      if (enteredCode === CORRECT_CODE) {
-        setTimeout(() => goToScreen('screen-unlocked'), 320);
-      } else {
-        displayEl.classList.add('shake');
-        setTimeout(() => {
-          displayEl.classList.remove('shake');
-          enteredCode = "";
-          updateDisplay();
-        }, 420);
+Jis ki wafa aur mohabbat pe mujhey sab se zyada guroor hai...🥹💗
+
+Chahey hamarey darmiyan kitni bhi doriyan hon ya zindagi ki kitni bhi masroofiyat, meri duaon mein hamesha sab se pehley apka naam hi rahey ga... Ap hamesha khush rahein, aabad rahein, aur apna buhut zyadaaaaaaa khyaal rakhein... Kion ke ap kisi ke liye bohat zyada khaas hain...🫠🫀🫂
+
+Happy New Year 2027 once again... You are my favorite blessing, today and always... May this new year bring you endless peace, true happiness, and everything your heart quietly prays for... 🫶🏻🥹🌷💍💌🫠❤️✨🫂`;
+
+    const SECOND_MSG = `سال بدلتے رہیں گے، موسم آتے جاتے رہیں گے۔۔۔👀
+وقت کے دھارے میں بہت کچھ پیچھے چھوٹ جائے گا۔۔۔🤧
+مگر دل کے اس خاموش اور خوبصورت کونے میں۔۔۔🫠
+جہاں آپ کا نام اور آپ کی یادیں بسی ہیں۔۔۔🤌🏻
+وہاں نہ کبھی خزاں آئے گی، نہ کبھی وقت کی گرد جمے گی۔۔۔🥹🍂✨
+
+دنیا کی اس بھاگ دوڑ میں جب کبھی تھکن ہونے لگے۔۔۔🙂
+یا جب کسی کی باتیں آپ کا دل دکھا دیں۔۔۔❤️‍🩹
+تو بس اتنا یاد رکھیے گا کہ کہیں دور کوئی ایک دل ایسا ہے۔۔۔🤌🏻
+جو آپ کی خاموشیوں کو بھی سمجھتا ہے۔۔۔🫂
+اور ہر سجدے میں آپ کے لیے صرف سکون مانگتا ہے۔۔۔🥹🫀
+
+دعا ہے کہ آنے والا ہر لمحہ آپ کے لیے خوشی کی نئی کرن بن کر آئے۔۔۔😘
+آپ کی آنکھوں میں کبھی کسی غم کی نمی نہ ہو۔۔۔🫠
+ہر ادھورا خواب آپ کا پورا ہو جائے۔۔۔🤌🏻
+اور ہر وہ چیز جو آپ کے دل کو سکون دے۔
+وہ بے شمار ہو کر آپ کے حصے میں آ جائے۔۔۔❤🥹
+
+سال بدلیں گے، تاریخیں بدلیں گی۔۔۔🤧
+مگر میری دعاؤں میں آپ کا مقام۔۔۔🤌🏻
+اور میرے دل میں آپ کی جگہ۔۔۔🫀
+ہمیشہ ویسی ہی رہے گی۔۔۔ بے لوث، پاک، اور سب سے خاص۔۔۔🫠🫶🏻🫂❤️💍🌷✨🌏`;
+
+    document.getElementById('first-message').textContent = FIRST_MSG;
+    document.getElementById('second-message').textContent = SECOND_MSG;
+
+    // Web Audio API SFX (no background tune)
+    let audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
       }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
     }
-  }
 
-  function backspaceKey() {
-    enteredCode = enteredCode.slice(0, -1);
-    updateDisplay();
-  }
+    function playClick() {
+      const ctx = getCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(190, ctx.currentTime + 0.045);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.055);
+    }
 
-  function clearKey() {
-    enteredCode = "";
-    updateDisplay();
-  }
+    function playPaper() {
+      const ctx = getCtx();
+      if (!ctx) return;
+      const bufferSize = ctx.sampleRate * 0.14;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1800;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.12;
+      noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      noise.start();
+    }
 
-  function triggerHeartEnd() {
-    heartTransition('screen-end');
-  }
+    function playPop() {
+      const ctx = getCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(280, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(60, ctx.currentTime + 0.09);
+      gain.gain.setValueAtTime(0.28, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.11);
+    }
 
-  function replayCard() {
-    poppedCount = 0;
-    enteredCode = "";
-    updateDisplay();
-    document.querySelectorAll('.balloon').forEach(b => b.classList.remove('popped'));
-    document.getElementById('envelope').classList.remove('open');
-    heartTransition('screen-envelope');
-  }
+    function playFirework() {
+      const ctx = getCtx();
+      if (!ctx) return;
+      const len = ctx.sampleRate * 0.35;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 900;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.12;
+      src.connect(hp); hp.connect(gain); gain.connect(ctx.destination);
+      src.start();
+    }
 
-  let fwStarted = false;
-  function startFireworks() {
-    if (fwStarted) return;
-    fwStarted = true;
-    const canvas = document.getElementById('fireworks-canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    function playChime() {
+      const ctx = getCtx();
+      if (!ctx) return;
+      [660, 880].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.12);
+        gain.gain.linearRampToValueAtTime(0.09, ctx.currentTime + idx * 0.12 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + idx * 0.12 + 0.55);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.12);
+        osc.stop(ctx.currentTime + idx * 0.12 + 0.6);
+      });
+    }
 
-    const particles = [];
-    const colors = ['#d4a459', '#f5d79b', '#c68e4d', '#fff0cf', '#b57b3d'];
+    // Screen Navigation
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
 
-    function burst(x, y) {
-      for (let i = 0; i < 36; i++) {
-        const angle = (Math.PI * 2 * i) / 36;
-        const speed = 1.2 + Math.random() * 2.8;
+    function startFromHeart() {
+      playChime();
+      showScreen('screen-envelope');
+    }
+
+    function openEnvelope() {
+      playPaper();
+      showScreen('screen-letter');
+    }
+
+    // Balloons + Heavy Multi-Balloon/Sparkle Burst
+    const canvas = document.getElementById('fx-canvas');
+    const fctx = canvas.getContext('2d');
+    let particles = [];
+    let fireworkTimer = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnBalloonBurst(x, y) {
+      const colors = ['#f7d6c8', '#f3b8c8', '#f8e3a1', '#d8ece8', '#fff4d6'];
+      for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 9;
         particles.push({
           x, y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          r: i % 3 === 0 ? 7 + Math.random() * 6 : 2 + Math.random() * 3.5,
+          isMiniBalloon: i % 3 === 0,
+          color: colors[i % colors.length],
           alpha: 1,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          size: 1.5 + Math.random() * 2
+          decay: 0.012 + Math.random() * 0.012
         });
       }
     }
 
-    setInterval(() => {
-      if (!document.getElementById('screen-celebration').classList.contains('active')) return;
-      burst(
-        Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
-        Math.random() * canvas.height * 0.55 + canvas.height * 0.1
-      );
-    }, 950);
+    function spawnFairyFirework() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height * 0.68;
+      playFirework();
+      for (let i = 0; i < 36; i++) {
+        const angle = (Math.PI * 2 * i) / 36 + Math.random() * 0.15;
+        const speed = 1.5 + Math.random() * 4.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.8 + Math.random() * 2.4,
+          isMiniBalloon: false,
+          color: i % 2 === 0 ? '#fff2d6' : '#f3d4a6',
+          alpha: 1,
+          decay: 0.018 + Math.random() * 0.012
+        });
+      }
+    }
 
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
+    function loopFx() {
+      fctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+      for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.03;
-        p.alpha -= 0.014;
-        if (p.alpha <= 0) {
-          particles.splice(i, 1);
-          continue;
+        p.vy += p.isMiniBalloon ? -0.04 : 0.05;
+        p.alpha -= p.decay;
+        fctx.save();
+        fctx.globalAlpha = Math.max(0, p.alpha);
+        fctx.fillStyle = p.color;
+        fctx.beginPath();
+        if (p.isMiniBalloon) {
+          fctx.ellipse(p.x, p.y, p.r * 0.85, p.r, 0, 0, Math.PI * 2);
+        } else {
+          fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         }
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+        fctx.fill();
+        fctx.restore();
       }
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(animate);
+      requestAnimationFrame(loopFx);
     }
-    animate();
-  }
-</script>
+    loopFx();
+
+    let remainingBalloons = 5;
+    function goToBalloons() {
+      playClick();
+      const field = document.getElementById('balloon-field');
+      field.innerHTML = '';
+      remainingBalloons = 5;
+
+      const specs = [
+        { left: '12%', top: '20%', bg: '#f7d6c8', face: '😍' },
+        { left: '62%', top: '16%', bg: '#d8ece8', face: '😜' },
+        { left: '38%', top: '36%', bg: '#f3b8c8', face: '😊' },
+        { left: '16%', top: '56%', bg: '#e6e0f8', face: '🙂' },
+        { left: '60%', top: '54%', bg: '#f8e3a1', face: '😉' }
+      ];
+
+      specs.forEach((s, i) => {
+        const el = document.createElement('div');
+        el.className = 'balloon';
+        el.style.left = s.left;
+        el.style.top = s.top;
+        el.style.background = s.bg;
+        el.style.animationDelay = `${i * 0.35}s`;
+        el.textContent = s.face;
+        el.onclick = (ev) => {
+          if (el.classList.contains('popped')) return;
+          el.classList.add('popped');
+          playPop();
+          const rect = el.getBoundingClientRect();
+          spawnBalloonBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          remainingBalloons--;
+          if (remainingBalloons === 0) {
+            setTimeout(goToCelebration, 1050);
+          }
+        };
+        field.appendChild(el);
+      });
+
+      showScreen('screen-balloons');
+    }
+
+    function goToCelebration() {
+      showScreen('screen-celebration');
+      spawnFairyFirework();
+      clearInterval(fireworkTimer);
+      fireworkTimer = setInterval(spawnFairyFirework, 1100);
+    }
+
+    function goToLock() {
+      clearInterval(fireworkTimer);
+      playClick();
+      document.getElementById('lock-state-initial').style.display = 'block';
+      document.getElementById('lock-state-keypad').style.display = 'none';
+      document.getElementById('lock-state-unlocked').classList.remove('show');
+      clearCode();
+      showScreen('screen-lock');
+    }
+
+    let enteredCode = '';
+    function showKeypad() {
+      playClick();
+      document.getElementById('lock-state-initial').style.display = 'none';
+      document.getElementById('lock-state-keypad').style.display = 'block';
+    }
+
+    function pressKey(d) {
+      playClick();
+      if (enteredCode.length >= 4) return;
+      enteredCode += d;
+      document.getElementById('code-display').textContent = enteredCode;
+      if (enteredCode === '2027') {
+        playChime();
+        setTimeout(() => {
+          document.getElementById('lock-state-keypad').style.display = 'none';
+          document.getElementById('lock-state-unlocked').classList.add('show');
+        }, 280);
+      } else if (enteredCode.length === 4) {
+        setTimeout(clearCode, 450);
+      }
+    }
+
+    function backspaceKey() {
+      playClick();
+      enteredCode = enteredCode.slice(0, -1);
+      document.getElementById('code-display').textContent = enteredCode;
+    }
+
+    function clearCode() {
+      enteredCode = '';
+      document.getElementById('code-display').textContent = '';
+    }
+
+    function goToEnd() {
+      playPaper();
+      showScreen('screen-end');
+    }
+
+    function replayCard() {
+      playChime();
+      showScreen('screen-intro');
+    }
+  </script>
 </body>
 </html>
