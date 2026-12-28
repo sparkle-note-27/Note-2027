@@ -1,327 +1,327 @@
 <!DOCTYPE html>
 <html lang="ur">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy New Year 2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #1c070b; font-family: 'Cormorant Garamond', Georgia, serif; color: #14110f; } 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1c070b; font-family: 'Cormorant Garamond', Georgia, serif; color: #14110f; }
 
-    .screen {
-      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
-      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.65s ease, transform 0.65s ease;
-      transform: scale(1.03); overflow: hidden;
-    }
-    .screen.active { opacity: 1; visibility: visible; pointer-events: auto; transform: scale(1); } 
+    .screen {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.65s ease, transform 0.65s ease;
+      transform: scale(1.03); overflow: hidden;
+    }
+    .screen.active { opacity: 1; visibility: visible; pointer-events: auto; transform: scale(1); }
 
-    /* 1. Red Heart Intro */
-    #screen-intro { background: radial-gradient(circle at center, #580f1c 0%, #1d0509 78%); cursor: pointer; }
-    .intro-heart { font-size: clamp(96px, 25vw, 138px); color: #dc1f36; filter: drop-shadow(0 0 28px rgba(220,31,54,0.82)); animation: pulse 1.45s ease-in-out infinite; }
-    @keyframes pulse { 0%,100%{transform:scale(1)} 30%{transform:scale(1.16)} 60%{transform:scale(0.97)} } 
+    /* 1. Red Heart Intro */
+    #screen-intro { background: radial-gradient(circle at center, #580f1c 0%, #1d0509 78%); cursor: pointer; }
+    .intro-heart { font-size: clamp(96px, 25vw, 138px); color: #dc1f36; filter: drop-shadow(0 0 28px rgba(220,31,54,0.82)); animation: pulse 1.45s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 30%{transform:scale(1.16)} 60%{transform:scale(0.97)} }
 
-    /* 2. Envelope Screen (Unique Deep Rose-Wine Velvet BG + Skin Envelope w/ Red Design) */
-    #screen-envelope {
-      background:
-        radial-gradient(circle at 22% 20%, rgba(120,20,35,0.42), transparent 46%),
-        radial-gradient(circle at 80% 78%, rgba(44,6,14,0.65), transparent 55%),
-        linear-gradient(160deg, #3b0b15 0%, #24070d 60%, #160408 100%);
-      padding: 20px;
-    }
-    .envelope-box {
-      width: min(92vw, 430px); aspect-ratio: 4 / 3; position: relative; cursor: pointer;
-      border-radius: 14px; overflow: hidden;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(196,42,60,0.28) 0 34px, transparent 36px),
-        radial-gradient(circle at 85% 82%, rgba(196,42,60,0.25) 0 38px, transparent 40px),
-        repeating-linear-gradient(25deg, rgba(160,55,45,0.05) 0 2px, transparent 2px 12px),
-        linear-gradient(145deg, #f3e0ca 0%, #e7ccb0 62%, #d8b795 100%);
-      box-shadow: 0 24px 55px rgba(0,0,0,0.58);
-      border: 1px solid rgba(156,42,56,0.35);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .env-flap-left, .env-flap-right {
-      position: absolute; top: 0; bottom: 0; width: 54%;
-      background: linear-gradient(135deg, rgba(240,218,194,0.85), rgba(218,186,154,0.85));
-      border: 1px solid rgba(168,46,60,0.22);
-    }
-    .env-flap-left { left: 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-    .env-flap-right { right: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
-    .env-flap-top {
-      position: absolute; top: 0; left: 0; right: 0; height: 58%;
-      background: linear-gradient(180deg, #f6e6d3, #e4c5a4);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1.5px solid rgba(168,46,60,0.35);
-      transform-origin: top center; transition: transform 0.55s ease;
-      z-index: 2;
-    }
-    .env-floral-red {
-      position: absolute; inset: 10px; border-radius: 10px; pointer-events: none; z-index: 1;
-      background:
-        radial-gradient(circle at 14% 78%, rgba(178,34,50,0.42) 0 16px, transparent 18px),
-        radial-gradient(circle at 20% 84%, rgba(178,34,50,0.3) 0 10px, transparent 12px),
-        radial-gradient(circle at 86% 76%, rgba(178,34,50,0.38) 0 15px, transparent 17px),
-        radial-gradient(circle at 84% 22%, rgba(178,34,50,0.34) 0 12px, transparent 14px);
-    }
-    .env-stamp {
-      position: absolute; top: 14px; right: 16px; width: 44px; height: 54px; z-index: 3;
-      border: 2px dashed rgba(178,34,50,0.65); border-radius: 4px;
-      background: rgba(255,246,236,0.55); display: flex; align-items: center; justify-content: center;
-      color: #b22232; font-size: 20px;
-    }
-    .env-seal {
-      position: relative; z-index: 4; width: 64px; height: 64px; border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #c8283b, #6f101c);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.32), inset 0 0 0 3px rgba(255,222,216,0.32);
-      display: flex; align-items: center; justify-content: center; color: #fff1ec; font-size: 26px;
-    }
-    .env-caption { margin-top: 14px; color: #f6e7e2; font-size: 16px; letter-spacing: 0.04em; opacity: 0.9; } 
+    /* 2. Envelope Screen (Unique Deep Rose-Wine Velvet BG + Skin Envelope w/ Red Design) */
+    #screen-envelope {
+      background:
+        radial-gradient(circle at 22% 20%, rgba(120,20,35,0.42), transparent 46%),
+        radial-gradient(circle at 80% 78%, rgba(44,6,14,0.65), transparent 55%),
+        linear-gradient(160deg, #3b0b15 0%, #24070d 60%, #160408 100%);
+      padding: 20px;
+    }
+    .envelope-box {
+      width: min(92vw, 430px); aspect-ratio: 4 / 3; position: relative; cursor: pointer;
+      border-radius: 14px; overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(196,42,60,0.28) 0 34px, transparent 36px),
+        radial-gradient(circle at 85% 82%, rgba(196,42,60,0.25) 0 38px, transparent 40px),
+        repeating-linear-gradient(25deg, rgba(160,55,45,0.05) 0 2px, transparent 2px 12px),
+        linear-gradient(145deg, #f3e0ca 0%, #e7ccb0 62%, #d8b795 100%);
+      box-shadow: 0 24px 55px rgba(0,0,0,0.58);
+      border: 1px solid rgba(156,42,56,0.35);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .env-flap-left, .env-flap-right {
+      position: absolute; top: 0; bottom: 0; width: 54%;
+      background: linear-gradient(135deg, rgba(240,218,194,0.85), rgba(218,186,154,0.85));
+      border: 1px solid rgba(168,46,60,0.22);
+    }
+    .env-flap-left { left: 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    .env-flap-right { right: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+    .env-flap-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 58%;
+      background: linear-gradient(180deg, #f6e6d3, #e4c5a4);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1.5px solid rgba(168,46,60,0.35);
+      transform-origin: top center; transition: transform 0.55s ease;
+      z-index: 2;
+    }
+    .env-floral-red {
+      position: absolute; inset: 10px; border-radius: 10px; pointer-events: none; z-index: 1;
+      background:
+        radial-gradient(circle at 14% 78%, rgba(178,34,50,0.42) 0 16px, transparent 18px),
+        radial-gradient(circle at 20% 84%, rgba(178,34,50,0.3) 0 10px, transparent 12px),
+        radial-gradient(circle at 86% 76%, rgba(178,34,50,0.38) 0 15px, transparent 17px),
+        radial-gradient(circle at 84% 22%, rgba(178,34,50,0.34) 0 12px, transparent 14px);
+    }
+    .env-stamp {
+      position: absolute; top: 14px; right: 16px; width: 44px; height: 54px; z-index: 3;
+      border: 2px dashed rgba(178,34,50,0.65); border-radius: 4px;
+      background: rgba(255,246,236,0.55); display: flex; align-items: center; justify-content: center;
+      color: #b22232; font-size: 20px;
+    }
+    .env-seal {
+      position: relative; z-index: 4; width: 64px; height: 64px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #c8283b, #6f101c);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.32), inset 0 0 0 3px rgba(255,222,216,0.32);
+      display: flex; align-items: center; justify-content: center; color: #fff1ec; font-size: 26px;
+    }
+    .env-caption { margin-top: 14px; color: #f6e7e2; font-size: 16px; letter-spacing: 0.04em; opacity: 0.9; }
 
-    /* 3. Letter 1 Screen (Unique Warm Cream-Skin BG + Lined Skin/Cream Letter Page + Black Serif) */
-    #screen-letter {
-      background:
-        radial-gradient(circle at 50% 20%, rgba(255,244,224,0.45), transparent 55%),
-        linear-gradient(165deg, #cbb39a 0%, #b59779 55%, #9b7d60 100%);
-      padding: 16px;
-    }
-    .letter-card {
-      width: min(93vw, 445px); height: min(87vh, 760px); overflow-y: auto; border-radius: 14px; padding: 48px 28px 40px;
-      background:
-        repeating-linear-gradient(to bottom, transparent 0 33px, rgba(128,96,72,0.22) 34px),
-        linear-gradient(180deg, #faf0e1 0%, #f1e1ca 65%, #e6d1b5 100%);
-      box-shadow: 0 22px 52px rgba(35,20,10,0.38); border: 1px solid rgba(155,116,86,0.35);
-    }
-    .letter-text { color: #12100e; font-size: clamp(16.5px, 4vw, 19.5px); line-height: 1.85; white-space: pre-line; }
-    .btn-next { display: inline-block; margin-top: 22px; padding: 11px 30px; border-radius: 999px; border: 1px solid rgba(20,17,15,0.35); background: rgba(255,250,242,0.95); color: #14110f; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; } 
+    /* 3. Letter 1 Screen (Unique Warm Cream-Skin BG + Lined Skin/Cream Letter Page + Black Serif) */
+    #screen-letter {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255,244,224,0.45), transparent 55%),
+        linear-gradient(165deg, #cbb39a 0%, #b59779 55%, #9b7d60 100%);
+      padding: 16px;
+    }
+    .letter-card {
+      width: min(93vw, 445px); height: min(87vh, 760px); overflow-y: auto; border-radius: 14px; padding: 48px 28px 40px;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0 33px, rgba(128,96,72,0.22) 34px),
+        linear-gradient(180deg, #faf0e1 0%, #f1e1ca 65%, #e6d1b5 100%);
+      box-shadow: 0 22px 52px rgba(35,20,10,0.38); border: 1px solid rgba(155,116,86,0.35);
+    }
+    .letter-text { color: #12100e; font-size: clamp(16.5px, 4vw, 19.5px); line-height: 1.85; white-space: pre-line; }
+    .btn-next { display: inline-block; margin-top: 22px; padding: 11px 30px; border-radius: 999px; border: 1px solid rgba(20,17,15,0.35); background: rgba(255,250,242,0.95); color: #14110f; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
 
-    /* 4. Balloons Screen (Unique Soft Fairy-Light Skin BG) */
-    #screen-balloons {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255,248,232,0.92), transparent 24%),
-        radial-gradient(circle at 50% 16%, rgba(255,248,232,0.96), transparent 26%),
-        radial-gradient(circle at 82% 12%, rgba(255,248,232,0.92), transparent 24%),
-        linear-gradient(180deg, #efe0cc 0%, #dfc9ae 100%);
-    }
-    .balloon { position: absolute; width: clamp(74px,20vw,100px); aspect-ratio: 1/1.18; border-radius: 50% 50% 46% 46%; display: flex; align-items: center; justify-content: center; font-size: clamp(32px,8.5vw,44px); cursor: pointer; box-shadow: inset -10px -12px 20px rgba(0,0,0,0.12), 0 14px 24px rgba(0,0,0,0.16); animation: floatB 3.3s ease-in-out infinite; transition: transform 0.22s, opacity 0.25s; }
-    .balloon::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1.5px; height: 114px; background: rgba(88,66,54,0.55); transform: translateX(-50%); }
-    .balloon.popped { transform: scale(1.45); opacity: 0; pointer-events: none; }
-    @keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} } 
+    /* 4. Balloons Screen (Unique Soft Fairy-Light Skin BG) */
+    #screen-balloons {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255,248,232,0.92), transparent 24%),
+        radial-gradient(circle at 50% 16%, rgba(255,248,232,0.96), transparent 26%),
+        radial-gradient(circle at 82% 12%, rgba(255,248,232,0.92), transparent 24%),
+        linear-gradient(180deg, #efe0cc 0%, #dfc9ae 100%);
+    }
+    .balloon { position: absolute; width: clamp(74px,20vw,100px); aspect-ratio: 1/1.18; border-radius: 50% 50% 46% 46%; display: flex; align-items: center; justify-content: center; font-size: clamp(32px,8.5vw,44px); cursor: pointer; box-shadow: inset -10px -12px 20px rgba(0,0,0,0.12), 0 14px 24px rgba(0,0,0,0.16); animation: floatB 3.3s ease-in-out infinite; transition: transform 0.22s, opacity 0.25s; }
+    .balloon::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1.5px; height: 114px; background: rgba(88,66,54,0.55); transform: translateX(-50%); }
+    .balloon.popped { transform: scale(1.45); opacity: 0; pointer-events: none; }
+    @keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
 
-    #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; } 
+    #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
 
-    /* 5. Celebration Screen (Unique Sheer Curtain Fairy-Light BG + Black Text) */
-    #screen-celebration {
-      background:
-        repeating-linear-gradient(90deg, rgba(255,250,240,0.42) 0 16px, rgba(222,196,164,0.32) 16px 32px),
-        linear-gradient(180deg, #f6e8d5 0%, #e4cfa9 100%);
-      text-align: center; padding: 24px; cursor: pointer;
-    }
-    .celeb-script { font-family: 'Great Vibes', cursive; font-size: clamp(46px,12.5vw,76px); color: #0d0b0a; }
-    .celeb-year { font-size: clamp(46px,12vw,74px); font-weight: 700; letter-spacing: 0.08em; border-bottom: 2px solid #0d0b0a; padding: 0 18px 4px; color: #0d0b0a; }
-    .celeb-name { margin-top: 14px; font-size: clamp(28px,7.8vw,48px); font-weight: 700; letter-spacing: 0.14em; color: #0d0b0a; } 
+    /* 5. Celebration Screen (Unique Sheer Curtain Fairy-Light BG + Black Text) */
+    #screen-celebration {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,250,240,0.42) 0 16px, rgba(222,196,164,0.32) 16px 32px),
+        linear-gradient(180deg, #f6e8d5 0%, #e4cfa9 100%);
+      text-align: center; padding: 24px; cursor: pointer;
+    }
+    .celeb-script { font-family: 'Great Vibes', cursive; font-size: clamp(46px,12.5vw,76px); color: #0d0b0a; }
+    .celeb-year { font-size: clamp(46px,12vw,74px); font-weight: 700; letter-spacing: 0.08em; border-bottom: 2px solid #0d0b0a; padding: 0 18px 4px; color: #0d0b0a; }
+    .celeb-name { margin-top: 14px; font-size: clamp(28px,7.8vw,48px); font-weight: 700; letter-spacing: 0.14em; color: #0d0b0a; }
 
-    /* 6. Lock Screen (Unique Cream Paper w/ Corner Hearts BG) */
-    #screen-lock {
-      background:
-        radial-gradient(circle at 90% 10%, rgba(154,104,74,0.28) 0 26px, transparent 28px),
-        radial-gradient(circle at 10% 92%, rgba(154,104,74,0.28) 0 30px, transparent 32px),
-        linear-gradient(180deg, #fbf3e6 0%, #efe1cc 100%);
-      padding: 20px;
-    }
-    .lock-panel { width: min(92vw,390px); background: rgba(255,250,242,0.88); border-radius: 22px; padding: 26px 20px; text-align: center; box-shadow: 0 18px 40px rgba(68,45,30,0.16); }
-    .lock-title { font-size: 19px; font-weight: 600; color: #5c4636; margin: 10px 0 14px; }
-    .code-display { width: 190px; margin: 0 auto 16px; padding: 9px 14px; border-radius: 12px; background: #fffdf9; border: 1px solid rgba(110,84,62,0.28); font-size: 22px; letter-spacing: 0.35em; color: #4d392b; min-height: 46px; }
-    .keypad { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; max-width: 280px; margin: 0 auto; }
-    .key-btn { height: 52px; border-radius: 14px; border: 1px solid rgba(110,84,62,0.18); background: #fff; color: #5c4636; font-size: 20px; font-weight: 600; cursor: pointer; } 
+    /* 6. Lock Screen (Unique Cream Paper w/ Corner Hearts BG) */
+    #screen-lock {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(154,104,74,0.28) 0 26px, transparent 28px),
+        radial-gradient(circle at 10% 92%, rgba(154,104,74,0.28) 0 30px, transparent 32px),
+        linear-gradient(180deg, #fbf3e6 0%, #efe1cc 100%);
+      padding: 20px;
+    }
+    .lock-panel { width: min(92vw,390px); background: rgba(255,250,242,0.88); border-radius: 22px; padding: 26px 20px; text-align: center; box-shadow: 0 18px 40px rgba(68,45,30,0.16); }
+    .lock-title { font-size: 19px; font-weight: 600; color: #5c4636; margin: 10px 0 14px; }
+    .code-display { width: 190px; margin: 0 auto 16px; padding: 9px 14px; border-radius: 12px; background: #fffdf9; border: 1px solid rgba(110,84,62,0.28); font-size: 22px; letter-spacing: 0.35em; color: #4d392b; min-height: 46px; }
+    .keypad { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; max-width: 280px; margin: 0 auto; }
+    .key-btn { height: 52px; border-radius: 14px; border: 1px solid rgba(110,84,62,0.18); background: #fff; color: #5c4636; font-size: 20px; font-weight: 600; cursor: pointer; }
 
-    /* 7. Last Urdu Message Screen (Unique Sparkle Curtain BG + Blurred Maroon-Heart Page) */
-    #screen-end {
-      background:
-        repeating-linear-gradient(90deg, rgba(255,246,226,0.34) 0 8px, rgba(214,182,146,0.22) 8px 18px),
-        linear-gradient(180deg, #ecd8bc 0%, #d8bc99 100%);
-      padding: 16px;
-    }
-    .end-page {
-      width: min(93vw,445px); height: min(87vh,760px); overflow-y: auto; border-radius: 18px; padding: 36px 24px 42px;
-      background:
-        radial-gradient(circle at 18% 20%, rgba(145,32,48,0.14) 0 46px, transparent 54px),
-        radial-gradient(circle at 82% 76%, rgba(145,32,48,0.14) 0 54px, transparent 62px),
-        rgba(248,236,218,0.92);
-      box-shadow: 0 22px 55px rgba(45,25,15,0.26);
-    }
-    .urdu-lines { direction: rtl; text-align: center; font-family: 'Noto Nastaliq Urdu', serif; font-size: clamp(16.5px,4.2vw,20px); line-height: 2.35; color: #14110f; white-space: pre-line; background-image: repeating-linear-gradient(to bottom, transparent 0 44px, rgba(20,17,15,0.14) 45px); } 
+    /* 7. Last Urdu Message Screen (Unique Sparkle Curtain BG + Blurred Maroon-Heart Page) */
+    #screen-end {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,246,226,0.34) 0 8px, rgba(214,182,146,0.22) 8px 18px),
+        linear-gradient(180deg, #ecd8bc 0%, #d8bc99 100%);
+      padding: 16px;
+    }
+    .end-page {
+      width: min(93vw,445px); height: min(87vh,760px); overflow-y: auto; border-radius: 18px; padding: 36px 24px 42px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(145,32,48,0.14) 0 46px, transparent 54px),
+        radial-gradient(circle at 82% 76%, rgba(145,32,48,0.14) 0 54px, transparent 62px),
+        rgba(248,236,218,0.92);
+      box-shadow: 0 22px 55px rgba(45,25,15,0.26);
+    }
+    .urdu-lines { direction: rtl; text-align: center; font-family: 'Noto Nastaliq Urdu', serif; font-size: clamp(16.5px,4.2vw,20px); line-height: 2.35; color: #14110f; white-space: pre-line; background-image: repeating-linear-gradient(to bottom, transparent 0 44px, rgba(20,17,15,0.14) 45px); }
 
-    .end-action-wrap { margin-top: 28px; text-align: center; min-height: 120px; }
-    .end-heart { font-size: 62px; color: #9e1b2d; cursor: pointer; display: inline-block; animation: pulse 1.7s ease-in-out infinite; }
-    .once-again-text { display: none; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #5b131d; margin-bottom: 12px; transition: transform 0.7s ease, opacity 0.7s ease; }
-    .once-again-text.show { display: block; }
-    .btn-again { display: none; margin: 0 auto; padding: 10px 28px; border-radius: 999px; border: 1px solid rgba(128,28,42,0.45); background: rgba(255,248,242,0.95); color: #5b131d; font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; cursor: pointer; }
-    .btn-again.show { display: inline-block; }
-  </style>
+    .end-action-wrap { margin-top: 28px; text-align: center; min-height: 120px; }
+    .end-heart { font-size: 62px; color: #9e1b2d; cursor: pointer; display: inline-block; animation: pulse 1.7s ease-in-out infinite; }
+    .once-again-text { display: none; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #5b131d; margin-bottom: 12px; transition: transform 0.7s ease, opacity 0.7s ease; }
+    .once-again-text.show { display: block; }
+    .btn-again { display: none; margin: 0 auto; padding: 10px 28px; border-radius: 999px; border: 1px solid rgba(128,28,42,0.45); background: rgba(255,248,242,0.95); color: #5b131d; font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; cursor: pointer; }
+    .btn-again.show { display: inline-block; }
+  </style>
 </head>
 <body>
-  <canvas id="fx-canvas"></canvas> 
+  <canvas id="fx-canvas"></canvas>
 
-  <section id="screen-intro" class="screen active" onclick="startFromHeart()">
-    <div class="intro-heart">♥</div>
-  </section> 
+  <section id="screen-intro" class="screen active" onclick="startFromHeart()">
+    <div class="intro-heart">♥</div>
+  </section>
 
-  <section id="screen-envelope" class="screen">
-    <div class="envelope-box" onclick="openEnvelope()">
-      <div class="env-flap-left"></div>
-      <div class="env-flap-right"></div>
-      <div class="env-floral-red"></div>
-      <div class="env-flap-top"></div>
-      <div class="env-stamp">♥</div>
-      <div class="env-seal">♥</div>
-    </div>
-    <div class="env-caption">Tap envelope to open</div>
-  </section> 
+  <section id="screen-envelope" class="screen">
+    <div class="envelope-box" onclick="openEnvelope()">
+      <div class="env-flap-left"></div>
+      <div class="env-flap-right"></div>
+      <div class="env-floral-red"></div>
+      <div class="env-flap-top"></div>
+      <div class="env-stamp">♥</div>
+      <div class="env-seal">♥</div>
+    </div>
+    <div class="env-caption">Tap envelope to open</div>
+  </section>
 
-  <section id="screen-letter" class="screen">
-    <div class="letter-card">
-      <div id="first-message" class="letter-text"></div>
-      <div style="text-align:center;"><button class="btn-next" onclick="goToBalloons()">Next</button></div>
-    </div>
-  </section> 
+  <section id="screen-letter" class="screen">
+    <div class="letter-card">
+      <div id="first-message" class="letter-text"></div>
+      <div style="text-align:center;"><button class="btn-next" onclick="goToBalloons()">Next</button></div>
+    </div>
+  </section>
 
-  <section id="screen-balloons" class="screen"><div id="balloon-field" style="position:relative;width:100%;height:100%;"></div></section> 
+  <section id="screen-balloons" class="screen"><div id="balloon-field" style="position:relative;width:100%;height:100%;"></div></section>
 
-  <section id="screen-celebration" class="screen" onclick="goToLock()">
-    <div>
-      <div class="celeb-script">Happy New Year</div>
-      <div class="celeb-year">2027</div>
-      <div class="celeb-name">KHAROOS MONSTER</div>
-    </div>
-  </section> 
+  <section id="screen-celebration" class="screen" onclick="goToLock()">
+    <div>
+      <div class="celeb-script">Happy New Year</div>
+      <div class="celeb-year">2027</div>
+      <div class="celeb-name">KHAROOS MONSTER</div>
+    </div>
+  </section>
 
-  <section id="screen-lock" class="screen">
-    <div class="lock-panel">
-      <div id="lock-init">
-        <div style="font-size:54px;cursor:pointer;" onclick="showKeypad()">🔒</div>
-        <div class="lock-title">Tap the lock to continue</div>
-      </div>
-      <div id="lock-pad" style="display:none;">
-        <div style="font-size:50px;">🔐</div>
-        <div class="lock-title">Enter next year number to unlock last message</div>
-        <div id="code-display" class="code-display"></div>
-        <div class="keypad">
-          <button class="key-btn" onclick="pressKey('1')">1</button><button class="key-btn" onclick="pressKey('2')">2</button><button class="key-btn" onclick="pressKey('3')">3</button>
-          <button class="key-btn" onclick="pressKey('4')">4</button><button class="key-btn" onclick="pressKey('5')">5</button><button class="key-btn" onclick="pressKey('6')">6</button>
-          <button class="key-btn" onclick="pressKey('7')">7</button><button class="key-btn" onclick="pressKey('8')">8</button><button class="key-btn" onclick="pressKey('9')">9</button>
-          <button class="key-btn" onclick="backKey()">⌫</button><button class="key-btn" onclick="pressKey('0')">0</button><button class="key-btn" onclick="clearCode()">C</button>
-        </div>
-      </div>
-      <div id="lock-open" style="display:none;">
-        <div style="font-size:54px;">🔓</div>
-        <div class="lock-title">Here your last message await</div>
-        <button class="btn-next" onclick="goToEnd()">View last message</button>
-      </div>
-    </div>
-  </section> 
+  <section id="screen-lock" class="screen">
+    <div class="lock-panel">
+      <div id="lock-init">
+        <div style="font-size:54px;cursor:pointer;" onclick="showKeypad()">🔒</div>
+        <div class="lock-title">Tap the lock to continue</div>
+      </div>
+      <div id="lock-pad" style="display:none;">
+        <div style="font-size:50px;">🔐</div>
+        <div class="lock-title">Enter next year number to unlock last message</div>
+        <div id="code-display" class="code-display"></div>
+        <div class="keypad">
+          <button class="key-btn" onclick="pressKey('1')">1</button><button class="key-btn" onclick="pressKey('2')">2</button><button class="key-btn" onclick="pressKey('3')">3</button>
+          <button class="key-btn" onclick="pressKey('4')">4</button><button class="key-btn" onclick="pressKey('5')">5</button><button class="key-btn" onclick="pressKey('6')">6</button>
+          <button class="key-btn" onclick="pressKey('7')">7</button><button class="key-btn" onclick="pressKey('8')">8</button><button class="key-btn" onclick="pressKey('9')">9</button>
+          <button class="key-btn" onclick="backKey()">⌫</button><button class="key-btn" onclick="pressKey('0')">0</button><button class="key-btn" onclick="clearCode()">C</button>
+        </div>
+      </div>
+      <div id="lock-open" style="display:none;">
+        <div style="font-size:54px;">🔓</div>
+        <div class="lock-title">Here your last message await</div>
+        <button class="btn-next" onclick="goToEnd()">View last message</button>
+      </div>
+    </div>
+  </section>
 
-  <section id="screen-end" class="screen">
-    <div class="end-page">
-      <div id="second-message" class="urdu-lines"></div>
-      <div class="end-action-wrap">
-        <div id="end-heart" class="end-heart" onclick="triggerOnceAgain()">♥</div>
-        <div id="once-again-text" class="once-again-text">Once again Happy New Year janem ♥</div>
-        <button id="btn-again" class="btn-again" onclick="closeIntoHeart()">Again</button>
-      </div>
-    </div>
-  </section> 
+  <section id="screen-end" class="screen">
+    <div class="end-page">
+      <div id="second-message" class="urdu-lines"></div>
+      <div class="end-action-wrap">
+        <div id="end-heart" class="end-heart" onclick="triggerOnceAgain()">♥</div>
+        <div id="once-again-text" class="once-again-text">Once again Happy New Year janem ♥</div>
+        <button id="btn-again" class="btn-again" onclick="closeIntoHeart()">Again</button>
+      </div>
+    </div>
+  </section>
 
-  <script>
-    const FIRST_MSG = `Happy New Year 2027...🥳🎉... JAAN E JAHAN...♥✨\n\nKuch log zindagi mein aatey hain aur waqt ke sath dhundhla jatey hain, lekin ap wo haseen ehsaas hain joo har guzartey din ke sath dil mein aur bhi gehra hota jata hai...🫠🫀... Naya saal shurou hone wala hai, aur is naye safar mein ager mere paas koi sab se khoobsurat khuwahish hai, to wo sirf apki khushi, apka sukoon aur apka sath hai...🥹🫂\n\nAp sirf meri pasand nahi hain janem, ap meri rooh ka wo sukoon hain jis ke bagair har khushi adhoori lagti hai...😐🥀\n\nSaal badal jate hain, waqt ki raftar badal jati hai...👀\n\nPar ap se jurri har baat dil ko aur bhi sukoon de jati hai...🥹\n\nDua hai 2027 apke liye wo saari khushiyan le aaye...🤌🏻\n\nJin ki khuwahish apki aankhein khamoshi se karti hain...🫠🫀\n\nApki aik muskurahat mere purey din ki thakan mita deti hai... Chahey din kitna bhi mushkil kyun na ho, apka khyaal aatey hi dil ko ajeeb si tasalli mil jaati hai...🥹❤ Mein hamesha Allah pak se yahi dua karti hon ke naya saal apke liye kamyabiyon ke darwaze kholey, apki zindagi se har gham aur pareshani ko dour kar de, aur apke chehrey ki ye pyaari si muskurahat hamesha salamat rakhe...🤲🏻🥰\n\nAp ho to har subah mein aik naya noor hai...🌝\n\nApke naam se hi mera har gham dour hai...🤌🏻\n\nNaya saal mubarak ho uss anmol shakhs ko...👉🏻👈🏻😗\n\nJis ki wafa aur mohabbat pe mujhey sab se zyada guroor hai...🥹💗\n\nChahey hamarey darmiyan kitni bhi doriyan hon ya zindagi ki kitni bhi masroofiyat, meri duaon mein hamesha sab se pehley apka naam hi rahey ga... Ap hamesha khush rahein, aabad rahein, aur apna buhut zyadaaaaaaa khyaal rakhein... Kion ke ap kisi ke liye bohat zyada khaas hain...🫠🫀🫂\n\nHappy New Year 2027 once again... You are my favorite blessing, today and always... May this new year bring you endless peace, true happiness, and everything your heart quietly prays for... 🫶🏻🥹🌷💍💌🫠❤️✨🫂`;
-    const SECOND_MSG = `سال بدلتے رہیں گے، موسم آتے جاتے رہیں گے۔۔۔👀\nوقت کے دھارے میں بہت کچھ پیچھے چھوٹ جائے گا۔۔۔🤧\nمگر دل کے اس خاموش اور خوبصورت کونے میں۔۔۔🫠\nجہاں آپ کا نام اور آپ کی یادیں بسی ہیں۔۔۔🤌🏻\nوہاں نہ کبھی خزاں آئے گی، نہ کبھی وقت کی گرد جمے گی۔۔۔🥹🍂✨\n\nدنیا کی اس بھاگ دوڑ میں جب کبھی تھکن ہونے لگے۔۔۔🙂\nیا جب کسی کی باتیں آپ کا دل دکھا دیں۔۔۔❤️‍🩹\nتو بس اتنا یاد رکھیے گا کہ کہیں دور کوئی ایک دل ایسا ہے۔۔۔🤌🏻\nجو آپ کی خاموشیوں کو بھی سمجھتا ہے۔۔۔🫂\nاور ہر سجدے میں آپ کے لیے صرف سکون مانگتا ہے۔۔۔🥹🫀\n\nدعا ہے کہ آنے والا ہر لمحہ آپ کے لیے خوشی کی نئی کرن بن کر آئے۔۔۔😘\nآپ کی آنکھوں میں کبھی کسی غم کی نمی نہ ہو۔۔۔🫠\nہر ادھورا خواب آپ کا پورا ہو جائے۔۔۔🤌🏻\nاور ہر وہ چیز جو آپ کے دل کو سکون دے۔\nوہ بے شمار ہو کر آپ کے حصے میں آ جائے۔۔۔❤🥹\n\nسال بدلیں گے، تاریخیں بدلیں گی۔۔۔🤧\nمگر میری دعاؤں میں آپ کا مقام۔۔۔🤌🏻\nاور میرے دل میں آپ کی جگہ۔۔۔🫀\nہمیشہ ویسی ہی رہے گی۔۔۔ بے لوث، پاک، اور سب سے خاص۔۔۔🫠🫶🏻🫂❤️💍🌷✨🌏`;
-    document.getElementById('first-message').textContent = FIRST_MSG;
-    document.getElementById('second-message').textContent = SECOND_MSG; 
+  <script>
+    const FIRST_MSG = `Happy New Year 2027...🥳🎉... JAAN E JAHAN...♥✨\n\nKuch log zindagi mein aatey hain aur waqt ke sath dhundhla jatey hain, lekin ap wo haseen ehsaas hain joo har guzartey din ke sath dil mein aur bhi gehra hota jata hai...🫠🫀... Naya saal shurou hone wala hai, aur is naye safar mein ager mere paas koi sab se khoobsurat khuwahish hai, to wo sirf apki khushi, apka sukoon aur apka sath hai...🥹🫂\n\nAp sirf meri pasand nahi hain janem, ap meri rooh ka wo sukoon hain jis ke bagair har khushi adhoori lagti hai...😐🥀\n\nSaal badal jate hain, waqt ki raftar badal jati hai...👀\n\nPar ap se jurri har baat dil ko aur bhi sukoon de jati hai...🥹\n\nDua hai 2027 apke liye wo saari khushiyan le aaye...🤌🏻\n\nJin ki khuwahish apki aankhein khamoshi se karti hain...🫠🫀\n\nApki aik muskurahat mere purey din ki thakan mita deti hai... Chahey din kitna bhi mushkil kyun na ho, apka khyaal aatey hi dil ko ajeeb si tasalli mil jaati hai...🥹❤ Mein hamesha Allah pak se yahi dua karti hon ke naya saal apke liye kamyabiyon ke darwaze kholey, apki zindagi se har gham aur pareshani ko dour kar de, aur apke chehrey ki ye pyaari si muskurahat hamesha salamat rakhe...🤲🏻🥰\n\nAp ho to har subah mein aik naya noor hai...🌝\n\nApke naam se hi mera har gham dour hai...🤌🏻\n\nNaya saal mubarak ho uss anmol shakhs ko...👉🏻👈🏻😗\n\nJis ki wafa aur mohabbat pe mujhey sab se zyada guroor hai...🥹💗\n\nChahey hamarey darmiyan kitni bhi doriyan hon ya zindagi ki kitni bhi masroofiyat, meri duaon mein hamesha sab se pehley apka naam hi rahey ga... Ap hamesha khush rahein, aabad rahein, aur apna buhut zyadaaaaaaa khyaal rakhein... Kion ke ap kisi ke liye bohat zyada khaas hain...🫠🫀🫂\n\nHappy New Year 2027 once again... You are my favorite blessing, today and always... May this new year bring you endless peace, true happiness, and everything your heart quietly prays for... 🫶🏻🥹🌷💍💌🫠❤️✨🫂`;
+    const SECOND_MSG = `سال بدلتے رہیں گے، موسم آتے جاتے رہیں گے۔۔۔👀\nوقت کے دھارے میں بہت کچھ پیچھے چھوٹ جائے گا۔۔۔🤧\nمگر دل کے اس خاموش اور خوبصورت کونے میں۔۔۔🫠\nجہاں آپ کا نام اور آپ کی یادیں بسی ہیں۔۔۔🤌🏻\nوہاں نہ کبھی خزاں آئے گی، نہ کبھی وقت کی گرد جمے گی۔۔۔🥹🍂✨\n\nدنیا کی اس بھاگ دوڑ میں جب کبھی تھکن ہونے لگے۔۔۔🙂\nیا جب کسی کی باتیں آپ کا دل دکھا دیں۔۔۔❤️‍🩹\nتو بس اتنا یاد رکھیے گا کہ کہیں دور کوئی ایک دل ایسا ہے۔۔۔🤌🏻\nجو آپ کی خاموشیوں کو بھی سمجھتا ہے۔۔۔🫂\nاور ہر سجدے میں آپ کے لیے صرف سکون مانگتا ہے۔۔۔🥹🫀\n\nدعا ہے کہ آنے والا ہر لمحہ آپ کے لیے خوشی کی نئی کرن بن کر آئے۔۔۔😘\nآپ کی آنکھوں میں کبھی کسی غم کی نمی نہ ہو۔۔۔🫠\nہر ادھورا خواب آپ کا پورا ہو جائے۔۔۔🤌🏻\nاور ہر وہ چیز جو آپ کے دل کو سکون دے۔\nوہ بے شمار ہو کر آپ کے حصے میں آ جائے۔۔۔❤🥹\n\nسال بدلیں گے، تاریخیں بدلیں گی۔۔۔🤧\nمگر میری دعاؤں میں آپ کا مقام۔۔۔🤌🏻\nاور میرے دل میں آپ کی جگہ۔۔۔🫀\nہمیشہ ویسی ہی رہے گی۔۔۔ بے لوث، پاک، اور سب سے خاص۔۔۔🫠🫶🏻🫂❤️💍🌷✨🌏`;
+    document.getElementById('first-message').textContent = FIRST_MSG;
+    document.getElementById('second-message').textContent = SECOND_MSG;
 
-    let actx = null;
-    function ctx(){ if(!actx){ const A=window.AudioContext||window.webkitAudioContext; if(A) actx=new A(); } if(actx&&actx.state==='suspended') actx.resume(); return actx; }
-    function playClick(){ const c=ctx(); if(!c) return; const o=c.createOscillator(),g=c.createGain(); o.type='triangle'; o.frequency.setValueAtTime(520,c.currentTime); o.frequency.exponentialRampToValueAtTime(190,c.currentTime+0.045); g.gain.setValueAtTime(0.08,c.currentTime); g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.05); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.055); }
-    function playPaper(){ const c=ctx(); if(!c) return; const n=c.sampleRate*0.14,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(n*0.45)); const s=c.createBufferSource(); s.buffer=b; const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800; const g=c.createGain(); g.gain.value=0.12; s.connect(f); f.connect(g); g.connect(c.destination); s.start(); }
-    function playPop(){ const c=ctx(); if(!c) return; const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(280,c.currentTime); o.frequency.exponentialRampToValueAtTime(60,c.currentTime+0.09); g.gain.setValueAtTime(0.28,c.currentTime); g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.1); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.11); }
-    function playFirework(){ const c=ctx(); if(!c) return; const n=c.sampleRate*0.35,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2); const s=c.createBufferSource(); s.buffer=b; const h=c.createBiquadFilter(); h.type='highpass'; h.frequency.value=900; const g=c.createGain(); g.gain.value=0.12; s.connect(h); h.connect(g); g.connect(c.destination); s.start(); }
-    function playChime(){ const c=ctx(); if(!c) return; [660,880].forEach((f,i)=>{ const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(f,c.currentTime+i*0.12); g.gain.setValueAtTime(0.001,c.currentTime+i*0.12); g.gain.linearRampToValueAtTime(0.09,c.currentTime+i*0.12+0.03); g.gain.exponentialRampToValueAtTime(0.0008,c.currentTime+i*0.12+0.55); o.connect(g); g.connect(c.destination); o.start(c.currentTime+i*0.12); o.stop(c.currentTime+i*0.12+0.6); }); } 
+    let actx = null;
+    function ctx(){ if(!actx){ const A=window.AudioContext||window.webkitAudioContext; if(A) actx=new A(); } if(actx&&actx.state==='suspended') actx.resume(); return actx; }
+    function playClick(){ const c=ctx(); if(!c) return; const o=c.createOscillator(),g=c.createGain(); o.type='triangle'; o.frequency.setValueAtTime(520,c.currentTime); o.frequency.exponentialRampToValueAtTime(190,c.currentTime+0.045); g.gain.setValueAtTime(0.08,c.currentTime); g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.05); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.055); }
+    function playPaper(){ const c=ctx(); if(!c) return; const n=c.sampleRate*0.14,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(n*0.45)); const s=c.createBufferSource(); s.buffer=b; const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800; const g=c.createGain(); g.gain.value=0.12; s.connect(f); f.connect(g); g.connect(c.destination); s.start(); }
+    function playPop(){ const c=ctx(); if(!c) return; const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(280,c.currentTime); o.frequency.exponentialRampToValueAtTime(60,c.currentTime+0.09); g.gain.setValueAtTime(0.28,c.currentTime); g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.1); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.11); }
+    function playFirework(){ const c=ctx(); if(!c) return; const n=c.sampleRate*0.35,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2); const s=c.createBufferSource(); s.buffer=b; const h=c.createBiquadFilter(); h.type='highpass'; h.frequency.value=900; const g=c.createGain(); g.gain.value=0.12; s.connect(h); h.connect(g); g.connect(c.destination); s.start(); }
+    function playChime(){ const c=ctx(); if(!c) return; [660,880].forEach((f,i)=>{ const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(f,c.currentTime+i*0.12); g.gain.setValueAtTime(0.001,c.currentTime+i*0.12); g.gain.linearRampToValueAtTime(0.09,c.currentTime+i*0.12+0.03); g.gain.exponentialRampToValueAtTime(0.0008,c.currentTime+i*0.12+0.55); o.connect(g); g.connect(c.destination); o.start(c.currentTime+i*0.12); o.stop(c.currentTime+i*0.12+0.6); }); }
 
-    function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
-    function startFromHeart(){ playChime(); showScreen('screen-envelope'); }
-    function openEnvelope(){ playPaper(); showScreen('screen-letter'); } 
+    function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+    function startFromHeart(){ playChime(); showScreen('screen-envelope'); }
+    function openEnvelope(){ playPaper(); showScreen('screen-letter'); }
 
-    const canvas=document.getElementById('fx-canvas'),fctx=canvas.getContext('2d');
-    let parts=[],fwTimer=null,leftB=5;
-    function resize(){ canvas.width=innerWidth; canvas.height=innerHeight; }
-    addEventListener('resize',resize); resize(); 
+    const canvas=document.getElementById('fx-canvas'),fctx=canvas.getContext('2d');
+    let parts=[],fwTimer=null,leftB=5;
+    function resize(){ canvas.width=innerWidth; canvas.height=innerHeight; }
+    addEventListener('resize',resize); resize();
 
-    function burst(x,y){
-      const cols=['#f7d6c8','#f3b8c8','#f8e3a1','#d8ece8','#fff4d6'];
-      for(let i=0;i<65;i++){ const a=Math.random()*Math.PI*2,sp=2+Math.random()*9; parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.5,r:i%3===0?7+Math.random()*6:2+Math.random()*3.5,b:i%3===0,c:cols[i%cols.length],a:1,d:0.012+Math.random()*0.012}); }
-    }
-    function firework(){
-      playFirework(); const x=Math.random()*canvas.width,y=Math.random()*canvas.height*0.65;
-      for(let i=0;i<36;i++){ const a=(Math.PI*2*i)/36,sp=1.5+Math.random()*4.5; parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:2+Math.random()*2.2,b:false,c:i%2?'#fff2d6':'#f3d4a6',a:1,d:0.018+Math.random()*0.012}); }
-    }
-    (function loop(){
-      fctx.clearRect(0,0,canvas.width,canvas.height);
-      parts=parts.filter(p=>p.a>0.02);
-      for(const p of parts){ p.x+=p.vx; p.y+=p.vy; p.vy+=p.b?-0.04:0.05; p.a-=p.d; fctx.save(); fctx.globalAlpha=p.a; fctx.fillStyle=p.c; fctx.beginPath(); if(p.b) fctx.ellipse(p.x,p.y,p.r*0.85,p.r,0,0,Math.PI*2); else fctx.arc(p.x,p.y,p.r,0,Math.PI*2); fctx.fill(); fctx.restore(); }
-      requestAnimationFrame(loop);
-    })(); 
+    function burst(x,y){
+      const cols=['#f7d6c8','#f3b8c8','#f8e3a1','#d8ece8','#fff4d6'];
+      for(let i=0;i<65;i++){ const a=Math.random()*Math.PI*2,sp=2+Math.random()*9; parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.5,r:i%3===0?7+Math.random()*6:2+Math.random()*3.5,b:i%3===0,c:cols[i%cols.length],a:1,d:0.012+Math.random()*0.012}); }
+    }
+    function firework(){
+      playFirework(); const x=Math.random()*canvas.width,y=Math.random()*canvas.height*0.65;
+      for(let i=0;i<36;i++){ const a=(Math.PI*2*i)/36,sp=1.5+Math.random()*4.5; parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:2+Math.random()*2.2,b:false,c:i%2?'#fff2d6':'#f3d4a6',a:1,d:0.018+Math.random()*0.012}); }
+    }
+    (function loop(){
+      fctx.clearRect(0,0,canvas.width,canvas.height);
+      parts=parts.filter(p=>p.a>0.02);
+      for(const p of parts){ p.x+=p.vx; p.y+=p.vy; p.vy+=p.b?-0.04:0.05; p.a-=p.d; fctx.save(); fctx.globalAlpha=p.a; fctx.fillStyle=p.c; fctx.beginPath(); if(p.b) fctx.ellipse(p.x,p.y,p.r*0.85,p.r,0,0,Math.PI*2); else fctx.arc(p.x,p.y,p.r,0,Math.PI*2); fctx.fill(); fctx.restore(); }
+      requestAnimationFrame(loop);
+    })();
 
-    function goToBalloons(){
-      playClick(); const field=document.getElementById('balloon-field'); field.innerHTML=''; leftB=5;
-      [{l:'12%',t:'20%',bg:'#f7d6c8',f:'😍'},{l:'62%',t:'16%',bg:'#d8ece8',f:'😜'},{l:'38%',t:'36%',bg:'#f3b8c8',f:'😊'},{l:'16%',t:'56%',bg:'#e6e0f8',f:'🙂'},{l:'60%',t:'54%',bg:'#f8e3a1',f:'😉'}].forEach((s,i)=>{
-        const el=document.createElement('div'); el.className='balloon'; el.style.left=s.l; el.style.top=s.t; el.style.background=s.bg; el.style.animationDelay=`${i*0.35}s`; el.textContent=s.f;
-        el.onclick=()=>{ if(el.classList.contains('popped')) return; el.classList.add('popped'); playPop(); const r=el.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2); if(--leftB===0) setTimeout(goToCeleb,1050); };
-        field.appendChild(el);
-      });
-      showScreen('screen-balloons');
-    }
-    function goToCeleb(){ showScreen('screen-celebration'); firework(); clearInterval(fwTimer); fwTimer=setInterval(firework,1100); }
-    function goToLock(){ clearInterval(fwTimer); playClick(); code=''; document.getElementById('code-display').textContent=''; document.getElementById('lock-init').style.display='block'; document.getElementById('lock-pad').style.display='none'; document.getElementById('lock-open').style.display='none'; showScreen('screen-lock'); } 
+    function goToBalloons(){
+      playClick(); const field=document.getElementById('balloon-field'); field.innerHTML=''; leftB=5;
+      [{l:'12%',t:'20%',bg:'#f7d6c8',f:'😍'},{l:'62%',t:'16%',bg:'#d8ece8',f:'😜'},{l:'38%',t:'36%',bg:'#f3b8c8',f:'😊'},{l:'16%',t:'56%',bg:'#e6e0f8',f:'🙂'},{l:'60%',t:'54%',bg:'#f8e3a1',f:'😉'}].forEach((s,i)=>{
+        const el=document.createElement('div'); el.className='balloon'; el.style.left=s.l; el.style.top=s.t; el.style.background=s.bg; el.style.animationDelay=`${i*0.35}s`; el.textContent=s.f;
+        el.onclick=()=>{ if(el.classList.contains('popped')) return; el.classList.add('popped'); playPop(); const r=el.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2); if(--leftB===0) setTimeout(goToCeleb,1050); };
+        field.appendChild(el);
+      });
+      showScreen('screen-balloons');
+    }
+    function goToCeleb(){ showScreen('screen-celebration'); firework(); clearInterval(fwTimer); fwTimer=setInterval(firework,1100); }
+    function goToLock(){ clearInterval(fwTimer); playClick(); code=''; document.getElementById('code-display').textContent=''; document.getElementById('lock-init').style.display='block'; document.getElementById('lock-pad').style.display='none'; document.getElementById('lock-open').style.display='none'; showScreen('screen-lock'); }
 
-    let code='';
-    function showKeypad(){ playClick(); document.getElementById('lock-init').style.display='none'; document.getElementById('lock-pad').style.display='block'; }
-    function pressKey(d){ playClick(); if(code.length>=4) return; code+=d; document.getElementById('code-display').textContent=code; if(code==='2027'){ playChime(); setTimeout(()=>{ document.getElementById('lock-pad').style.display='none'; document.getElementById('lock-open').style.display='block'; },280); } else if(code.length===4){ setTimeout(clearCode,450); } }
-    function backKey(){ playClick(); code=code.slice(0,-1); document.getElementById('code-display').textContent=code; }
-    function clearCode(){ code=''; document.getElementById('code-display').textContent=''; } 
+    let code='';
+    function showKeypad(){ playClick(); document.getElementById('lock-init').style.display='none'; document.getElementById('lock-pad').style.display='block'; }
+    function pressKey(d){ playClick(); if(code.length>=4) return; code+=d; document.getElementById('code-display').textContent=code; if(code==='2027'){ playChime(); setTimeout(()=>{ document.getElementById('lock-pad').style.display='none'; document.getElementById('lock-open').style.display='block'; },280); } else if(code.length===4){ setTimeout(clearCode,450); } }
+    function backKey(){ playClick(); code=code.slice(0,-1); document.getElementById('code-display').textContent=code; }
+    function clearCode(){ code=''; document.getElementById('code-display').textContent=''; }
 
-    function goToEnd(){
-      playPaper();
-      const h = document.getElementById('end-heart');
-      const txt = document.getElementById('once-again-text');
-      const btn = document.getElementById('btn-again');
-      h.style.display = 'inline-block';
-      txt.textContent = 'Once again Happy New Year janem ♥';
-      txt.style.fontSize = '24px';
-      txt.style.transform = '';
-      txt.style.opacity = '1';
-      txt.classList.remove('show');
-      btn.classList.remove('show');
-      showScreen('screen-end');
-    } 
+    function goToEnd(){
+      playPaper();
+      const h = document.getElementById('end-heart');
+      const txt = document.getElementById('once-again-text');
+      const btn = document.getElementById('btn-again');
+      h.style.display = 'inline-block';
+      txt.textContent = 'Once again Happy New Year janem ♥';
+      txt.style.fontSize = '24px';
+      txt.style.transform = '';
+      txt.style.opacity = '1';
+      txt.classList.remove('show');
+      btn.classList.remove('show');
+      showScreen('screen-end');
+    }
 
-    function triggerOnceAgain(){
-      playChime();
-      document.getElementById('end-heart').style.display = 'none';
-      document.getElementById('once-again-text').classList.add('show');
-      document.getElementById('btn-again').classList.add('show');
-    } 
+    function triggerOnceAgain(){
+      playChime();
+      document.getElementById('end-heart').style.display = 'none';
+      document.getElementById('once-again-text').classList.add('show');
+      document.getElementById('btn-again').classList.add('show');
+    }
 
-    function closeIntoHeart(){
-      playChime();
-      const btn = document.getElementById('btn-again');
-      const txt = document.getElementById('once-again-text');
-      btn.classList.remove('show');
-      txt.textContent = '♥';
-      txt.style.fontSize = '68px';
-      setTimeout(() => { txt.style.transform = 'scale(0.05)'; txt.style.opacity = '0'; }, 80);
-      setTimeout(() => { showScreen('screen-intro'); }, 820);
-    }
-  </script>
+    function closeIntoHeart(){
+      playChime();
+      const btn = document.getElementById('btn-again');
+      const txt = document.getElementById('once-again-text');
+      btn.classList.remove('show');
+      txt.textContent = '♥';
+      txt.style.fontSize = '68px';
+      setTimeout(() => { txt.style.transform = 'scale(0.05)'; txt.style.opacity = '0'; }, 80);
+      setTimeout(() => { showScreen('screen-intro'); }, 820);
+    }
+  </script>
 </body>
 </html>
