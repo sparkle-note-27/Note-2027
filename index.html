@@ -191,41 +191,48 @@
     .urdu-lines { direction: rtl; text-align: center; font-family: 'Noto Nastaliq Urdu', serif; font-size: clamp(16.5px,4.2vw,20px); line-height: 2.35; color: #14110f; white-space: pre-line; background-image: repeating-linear-gradient(to bottom, transparent 0 44px, rgba(20,17,15,0.14) 45px); }
     .end-heart { margin: 28px auto 0; text-align: center; font-size: 64px; color: #9e1b2d; cursor: pointer; display: block; animation: pulse 1.7s ease-in-out infinite; }
 
-    /* 8. Final Sparkle Curtain BG + Small Maroon Hearts + Big Text + Again Directly on BG */
+    /* 8. Final Screen: Intro Heart Glow BG + Celebration Text Style + Fairy-Light Again Button */
     #screen-final-wish {
-      background:
-        radial-gradient(circle at 14% 16%, rgba(139, 28, 44, 0.34) 0 7px, transparent 8px),
-        radial-gradient(circle at 84% 18%, rgba(139, 28, 44, 0.30) 0 6px, transparent 7px),
-        radial-gradient(circle at 22% 82%, rgba(139, 28, 44, 0.32) 0 7px, transparent 8px),
-        radial-gradient(circle at 88% 76%, rgba(139, 28, 44, 0.34) 0 8px, transparent 9px),
-        radial-gradient(circle at 52% 12%, rgba(139, 28, 44, 0.24) 0 5px, transparent 6px),
-        radial-gradient(circle at 48% 90%, rgba(139, 28, 44, 0.28) 0 6px, transparent 7px),
-        repeating-linear-gradient(90deg, rgba(255, 248, 236, 0.32) 0 11px, rgba(212, 178, 142, 0.24) 11px 24px),
-        radial-gradient(circle at 50% 35%, rgba(255, 244, 222, 0.72), transparent 60%),
-        linear-gradient(180deg, #ead5bc 0%, #d8bc9b 58%, #caa984 100%);
+      background: radial-gradient(circle at center, #580f1c 0%, #1d0509 78%);
       text-align: center; padding: 24px;
     }
-    .final-wish-text {
+    .final-wish-box {
       position: relative; z-index: 2;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(32px, 9.4vw, 58px);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: 0.13em;
-      color: #0d0b0a;
-      text-transform: uppercase;
-      text-shadow: 0 0 18px rgba(255, 242, 214, 0.85);
+      padding: 22px 26px; border-radius: 20px;
+      background: radial-gradient(circle at center, rgba(255, 236, 196, 0.24), rgba(255, 236, 196, 0.04));
+      box-shadow: 0 0 48px rgba(255, 214, 140, 0.24);
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
     }
-    .final-wish-text.closing-heart {
+    .final-wish-box.closing-heart {
       transform: scale(0.05);
       opacity: 0;
+    }
+    .final-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(46px, 12.5vw, 76px);
+      line-height: 1.1;
+      color: #0d0b0a;
+      text-shadow: 0 0 14px rgba(255, 222, 156, 0.65);
+    }
+    .final-wish-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 9.2vw, 56px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.14em;
+      color: #0d0b0a;
+      text-transform: uppercase;
+      margin-top: 6px;
+      text-shadow: 0 0 12px rgba(255, 222, 156, 0.55);
     }
     .btn-again-final {
       position: relative; z-index: 2;
       display: none; margin-top: 26px; padding: 12px 36px; border-radius: 999px;
-      border: 1px solid rgba(13, 11, 10, 0.35); background: rgba(255, 249, 242, 0.9);
-      color: #0d0b0a; font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(255, 230, 180, 0.55);
+      background: linear-gradient(135deg, #f7e6c8 0%, #e7c999 100%);
+      color: #2b0910;
+      box-shadow: 0 0 22px rgba(255, 216, 145, 0.45);
+      font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 700; cursor: pointer;
     }
     .btn-again-final.show { display: inline-block; }
   </style>
@@ -304,7 +311,10 @@
   </section>
 
   <section id="screen-final-wish" class="screen">
-    <div id="final-wish-text" class="final-wish-text">ONCE AGAIN<br>HAPPY NEW YEAR<br>JANEM</div>
+    <div id="final-wish-box" class="final-wish-box">
+      <div class="final-script">Once again</div>
+      <div class="final-wish-title">HAPPY NEW YEAR<br>JANEM</div>
+    </div>
     <button id="btn-again-final" class="btn-again-final" onclick="replayCard()">Again</button>
   </section>
   <script>
@@ -367,20 +377,20 @@
 
     function goToFinalWish(){
       playChime();
-      const txt = document.getElementById('final-wish-text');
+      const box = document.getElementById('final-wish-box');
       const btn = document.getElementById('btn-again-final');
-      txt.classList.remove('closing-heart');
-      txt.style.display = 'block';
+      box.classList.remove('closing-heart');
+      box.style.display = 'block';
       btn.classList.remove('show');
       showScreen('screen-final-wish');
       firework();
       clearInterval(fwTimer);
       fwTimer = setInterval(firework, 950);
       setTimeout(()=>{
-        txt.classList.add('closing-heart');
+        box.classList.add('closing-heart');
         setTimeout(()=>{
           clearInterval(fwTimer);
-          txt.style.display = 'none';
+          box.style.display = 'none';
           btn.classList.add('show');
         }, 880);
       }, 3600);
