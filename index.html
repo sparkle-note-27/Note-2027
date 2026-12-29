@@ -132,19 +132,62 @@
     .celeb-year { font-size: clamp(46px,12vw,74px); font-weight: 700; letter-spacing: 0.08em; border-bottom: 2px solid #0d0b0a; padding: 0 18px 4px; color: #0d0b0a; text-shadow: 0 0 12px rgba(255, 222, 156, 0.55); }
     .celeb-name { margin-top: 14px; font-size: clamp(28px,7.8vw,48px); font-weight: 700; letter-spacing: 0.14em; color: #0d0b0a; text-shadow: 0 0 12px rgba(255, 222, 156, 0.55); }
 
-    /* 6. Lock Screen */
+    /* 6. Cute Skin Lock Screen w/ Small Maroon Hearts */
     #screen-lock {
       background:
-        radial-gradient(circle at 90% 10%, rgba(154,104,74,0.28) 0 26px, transparent 28px),
-        radial-gradient(circle at 10% 92%, rgba(154,104,74,0.28) 0 30px, transparent 32px),
-        linear-gradient(180deg, #fbf3e6 0%, #efe1cc 100%);
+        radial-gradient(circle at 12% 14%, rgba(145,32,48,0.22) 0 7px, transparent 8px),
+        radial-gradient(circle at 86% 12%, rgba(145,32,48,0.22) 0 6px, transparent 7px),
+        radial-gradient(circle at 22% 84%, rgba(145,32,48,0.2) 0 7px, transparent 8px),
+        radial-gradient(circle at 90% 78%, rgba(145,32,48,0.24) 0 8px, transparent 9px),
+        radial-gradient(circle at 52% 92%, rgba(145,32,48,0.18) 0 6px, transparent 7px),
+        linear-gradient(180deg, #f7ead7 0%, #ead5bc 100%);
       padding: 20px;
     }
-    .lock-panel { width: min(92vw,390px); background: rgba(255,250,242,0.88); border-radius: 22px; padding: 26px 20px; text-align: center; box-shadow: 0 18px 40px rgba(68,45,30,0.16); }
-    .lock-title { font-size: 19px; font-weight: 600; color: #5c4636; margin: 10px 0 14px; }
-    .code-display { width: 190px; margin: 0 auto 16px; padding: 9px 14px; border-radius: 12px; background: #fffdf9; border: 1px solid rgba(110,84,62,0.28); font-size: 22px; letter-spacing: 0.35em; color: #4d392b; min-height: 46px; }
-    .keypad { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; max-width: 280px; margin: 0 auto; }
-    .key-btn { height: 52px; border-radius: 14px; border: 1px solid rgba(110,84,62,0.18); background: #fff; color: #5c4636; font-size: 20px; font-weight: 600; cursor: pointer; }
+    .lock-panel {
+      width: min(92vw, 376px);
+      background: rgba(255, 249, 240, 0.78);
+      backdrop-filter: blur(4px);
+      border-radius: 26px;
+      padding: 24px 18px 26px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(92, 52, 42, 0.14);
+      border: 1px solid rgba(145, 32, 48, 0.14);
+    }
+    .pixel-heart-lock {
+      width: 68px; height: 68px; margin: 0 auto 8px;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+      cursor: pointer; user-select: none;
+    }
+    .pixel-heart-lock span { border-radius: 2px; }
+    .px-on { background: #e69d6c; box-shadow: inset -2px -2px 0 #c97c4c; }
+    .px-hi { background: #f8cca4; }
+    .px-dark { background: #8f2d3b; }
+    .lock-title { font-size: 18px; font-weight: 600; color: #7a5c4b; margin: 6px 0 12px; }
+    .code-display {
+      width: 175px; margin: 0 auto 14px; padding: 8px 12px;
+      border-radius: 14px; background: #fffcf7;
+      border: 1px solid rgba(145, 32, 48, 0.22);
+      font-size: 21px; letter-spacing: 0.34em; color: #6e353d; min-height: 44px;
+    }
+    .keypad {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      max-width: 268px; margin: 0 auto;
+    }
+    .key-btn {
+      height: 50px; border-radius: 16px;
+      border: 1px solid rgba(145, 32, 48, 0.14);
+      background: #ffffff; color: #6e4e42;
+      font-size: 19px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 5px 12px rgba(112, 58, 52, 0.09);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .key-btn:active { transform: scale(0.93); background: #fdeff1; }
+    .btn-view-msg {
+      margin-top: 8px; padding: 11px 28px; border-radius: 999px;
+      border: none; background: #7c624d; color: #fff8f0;
+      font-family: inherit; font-size: 16px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 8px 18px rgba(92, 62, 42, 0.24);
+    }
 
     /* 7. Last Urdu Message Screen */
     #screen-end {
@@ -210,11 +253,27 @@
   <section id="screen-lock" class="screen">
     <div class="lock-panel">
       <div id="lock-init">
-        <div style="font-size:54px;cursor:pointer;" onclick="showKeypad()">🔒</div>
+        <div class="pixel-heart-lock" onclick="showKeypad()">
+          <span></span><span class="px-on"></span><span class="px-on"></span><span></span><span class="px-on"></span><span class="px-on"></span><span></span>
+          <span class="px-on"></span><span class="px-hi"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span>
+          <span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-dark"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span>
+          <span></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span></span>
+          <span></span><span></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span></span><span></span>
+          <span></span><span></span><span></span><span class="px-on"></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
         <div class="lock-title">Tap the lock to continue</div>
       </div>
       <div id="lock-pad" style="display:none;">
-        <div style="font-size:50px;">🔐</div>
+        <div class="pixel-heart-lock">
+          <span></span><span class="px-on"></span><span class="px-on"></span><span></span><span class="px-on"></span><span class="px-on"></span><span></span>
+          <span class="px-on"></span><span class="px-hi"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span>
+          <span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-dark"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span>
+          <span></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span></span>
+          <span></span><span></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span></span><span></span>
+          <span></span><span></span><span></span><span class="px-on"></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
         <div class="lock-title">Enter next year number to unlock last message</div>
         <div id="code-display" class="code-display"></div>
         <div class="keypad">
@@ -225,9 +284,9 @@
         </div>
       </div>
       <div id="lock-open" style="display:none;">
-        <div style="font-size:54px;">🔓</div>
+        <div style="font-size:50px;color:#b86843;">♥</div>
         <div class="lock-title">Here your last message await</div>
-        <button class="btn-next" onclick="goToEnd()">View last message</button>
+        <button class="btn-view-msg" onclick="goToEnd()">View last message</button>
       </div>
     </div>
   </section>
