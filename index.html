@@ -132,20 +132,20 @@
     .celeb-year { font-size: clamp(46px,12vw,74px); font-weight: 700; letter-spacing: 0.08em; border-bottom: 2px solid #0d0b0a; padding: 0 18px 4px; color: #0d0b0a; text-shadow: 0 0 12px rgba(255, 222, 156, 0.55); }
     .celeb-name { margin-top: 14px; font-size: clamp(28px,7.8vw,48px); font-weight: 700; letter-spacing: 0.14em; color: #0d0b0a; text-shadow: 0 0 12px rgba(255, 222, 156, 0.55); }
 
-    /* 6. Cute Skin Lock Screen w/ Small Maroon Hearts */
+    /* 6. Lock Screen (Skin BG + Small Maroon Hearts + Pixel Heart Lock SVG) */
     #screen-lock {
       background:
-        radial-gradient(circle at 12% 14%, rgba(145,32,48,0.22) 0 7px, transparent 8px),
-        radial-gradient(circle at 86% 12%, rgba(145,32,48,0.22) 0 6px, transparent 7px),
-        radial-gradient(circle at 22% 84%, rgba(145,32,48,0.2) 0 7px, transparent 8px),
-        radial-gradient(circle at 90% 78%, rgba(145,32,48,0.24) 0 8px, transparent 9px),
-        radial-gradient(circle at 52% 92%, rgba(145,32,48,0.18) 0 6px, transparent 7px),
-        linear-gradient(180deg, #f7ead7 0%, #ead5bc 100%);
+        radial-gradient(circle at 12% 14%, rgba(145,32,48,0.24) 0 7px, transparent 8px),
+        radial-gradient(circle at 86% 12%, rgba(145,32,48,0.24) 0 6px, transparent 7px),
+        radial-gradient(circle at 22% 84%, rgba(145,32,48,0.22) 0 7px, transparent 8px),
+        radial-gradient(circle at 90% 78%, rgba(145,32,48,0.26) 0 8px, transparent 9px),
+        radial-gradient(circle at 52% 92%, rgba(145,32,48,0.2) 0 6px, transparent 7px),
+        linear-gradient(180deg, #f8ebd8 0%, #ebd6bd 100%);
       padding: 20px;
     }
     .lock-panel {
       width: min(92vw, 376px);
-      background: rgba(255, 249, 240, 0.78);
+      background: rgba(255, 250, 242, 0.78);
       backdrop-filter: blur(4px);
       border-radius: 26px;
       padding: 24px 18px 26px;
@@ -153,15 +153,7 @@
       box-shadow: 0 16px 36px rgba(92, 52, 42, 0.14);
       border: 1px solid rgba(145, 32, 48, 0.14);
     }
-    .pixel-heart-lock {
-      width: 68px; height: 68px; margin: 0 auto 8px;
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
-      cursor: pointer; user-select: none;
-    }
-    .pixel-heart-lock span { border-radius: 2px; }
-    .px-on { background: #e69d6c; box-shadow: inset -2px -2px 0 #c97c4c; }
-    .px-hi { background: #f8cca4; }
-    .px-dark { background: #8f2d3b; }
+    .pixel-lock-svg { width: 82px; height: 82px; margin: 0 auto 6px; cursor: pointer; display: block; }
     .lock-title { font-size: 18px; font-weight: 600; color: #7a5c4b; margin: 6px 0 12px; }
     .code-display {
       width: 175px; margin: 0 auto 14px; padding: 8px 12px;
@@ -169,24 +161,16 @@
       border: 1px solid rgba(145, 32, 48, 0.22);
       font-size: 21px; letter-spacing: 0.34em; color: #6e353d; min-height: 44px;
     }
-    .keypad {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-      max-width: 268px; margin: 0 auto;
-    }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 268px; margin: 0 auto; }
     .key-btn {
-      height: 50px; border-radius: 16px;
-      border: 1px solid rgba(145, 32, 48, 0.14);
-      background: #ffffff; color: #6e4e42;
-      font-size: 19px; font-weight: 700; cursor: pointer;
+      height: 50px; border-radius: 16px; border: 1px solid rgba(145, 32, 48, 0.14);
+      background: #ffffff; color: #6e4e42; font-size: 19px; font-weight: 700; cursor: pointer;
       box-shadow: 0 5px 12px rgba(112, 58, 52, 0.09);
-      transition: transform 0.14s ease, background 0.14s ease;
     }
     .key-btn:active { transform: scale(0.93); background: #fdeff1; }
     .btn-view-msg {
-      margin-top: 8px; padding: 11px 28px; border-radius: 999px;
-      border: none; background: #7c624d; color: #fff8f0;
-      font-family: inherit; font-size: 16px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 8px 18px rgba(92, 62, 42, 0.24);
+      margin-top: 8px; padding: 11px 28px; border-radius: 999px; border: none;
+      background: #7c624d; color: #fff8f0; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
     }
 
     /* 7. Last Urdu Message Screen */
@@ -205,30 +189,54 @@
       box-shadow: 0 22px 55px rgba(45,25,15,0.26);
     }
     .urdu-lines { direction: rtl; text-align: center; font-family: 'Noto Nastaliq Urdu', serif; font-size: clamp(16.5px,4.2vw,20px); line-height: 2.35; color: #14110f; white-space: pre-line; background-image: repeating-linear-gradient(to bottom, transparent 0 44px, rgba(20,17,15,0.14) 45px); }
+    .end-heart { margin: 28px auto 0; text-align: center; font-size: 64px; color: #9e1b2d; cursor: pointer; display: block; animation: pulse 1.7s ease-in-out infinite; }
 
-    .end-action-wrap { margin-top: 28px; text-align: center; min-height: 120px; }
-    .end-heart { font-size: 62px; color: #9e1b2d; cursor: pointer; display: inline-block; animation: pulse 1.7s ease-in-out infinite; }
-    .once-again-text { display: none; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #5b131d; margin-bottom: 12px; transition: transform 0.7s ease, opacity 0.7s ease; }
-    .once-again-text.show { display: block; }
-    .btn-again { display: none; margin: 0 auto; padding: 10px 28px; border-radius: 999px; border: 1px solid rgba(128,28,42,0.45); background: rgba(255,248,242,0.95); color: #5b131d; font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 700; cursor: pointer; }
-    .btn-again.show { display: inline-block; }
+    /* 8. Final Skin Screen (HAPPY NEW YEAR JANEM + 2 Maroon Hearts + Colorful Fireworks -> Heart Close -> Again) */
+    #screen-final-wish {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255,244,228,0.65), transparent 45%),
+        linear-gradient(165deg, #f5e6d2 0%, #e7d0b3 55%, #d8bc9a 100%);
+      text-align: center; padding: 24px;
+    }
+    .final-wish-card {
+      position: relative; z-index: 2;
+      padding: 28px 22px; border-radius: 26px;
+      background: rgba(255, 250, 243, 0.55);
+      backdrop-filter: blur(3px);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease, clip-path 0.85s ease;
+      clip-path: inset(0% 0% 0% 0% round 26px);
+    }
+    .final-wish-card.closing-heart {
+      transform: scale(0.08);
+      opacity: 0;
+      clip-path: inset(38% 38% 38% 38% round 50%);
+    }
+    .maroon-hearts-pair { font-size: 46px; color: #8b1c2c; letter-spacing: 14px; margin-bottom: 10px; }
+    .final-wish-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 9.2vw, 56px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.09em;
+      color: #4f1019;
+      text-transform: uppercase;
+    }
+    .btn-again-final {
+      display: none; margin-top: 24px; padding: 12px 34px; border-radius: 999px;
+      border: 1px solid rgba(139, 28, 44, 0.45); background: #fff9f2;
+      color: #6e1624; font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 700; cursor: pointer;
+    }
+    .btn-again-final.show { display: inline-block; }
   </style>
 </head>
 <body>
   <canvas id="fx-canvas"></canvas>
 
-  <section id="screen-intro" class="screen active" onclick="startFromHeart()">
-    <div class="intro-heart">♥</div>
-  </section>
+  <section id="screen-intro" class="screen active" onclick="startFromHeart()"><div class="intro-heart">♥</div></section>
 
   <section id="screen-envelope" class="screen">
     <div class="envelope-box" onclick="openEnvelope()">
-      <div class="env-flap-left"></div>
-      <div class="env-flap-right"></div>
-      <div class="env-floral-red"></div>
-      <div class="env-flap-top"></div>
-      <div class="env-stamp">♥</div>
-      <div class="env-seal">♥</div>
+      <div class="env-flap-left"></div><div class="env-flap-right"></div><div class="env-floral-red"></div><div class="env-flap-top"></div><div class="env-stamp">♥</div><div class="env-seal">♥</div>
     </div>
     <div class="env-caption">Tap envelope to open</div>
   </section>
@@ -244,36 +252,28 @@
 
   <section id="screen-celebration" class="screen" onclick="goToLock()">
     <div class="celeb-box">
-      <div class="celeb-script">Happy New Year</div>
-      <div class="celeb-year">2027</div>
-      <div class="celeb-name">KHAROOS MONSTER</div>
+      <div class="celeb-script">Happy New Year</div><div class="celeb-year">2027</div><div class="celeb-name">KHAROOS MONSTER</div>
     </div>
   </section>
 
   <section id="screen-lock" class="screen">
     <div class="lock-panel">
       <div id="lock-init">
-        <div class="pixel-heart-lock" onclick="showKeypad()">
-          <span></span><span class="px-on"></span><span class="px-on"></span><span></span><span class="px-on"></span><span class="px-on"></span><span></span>
-          <span class="px-on"></span><span class="px-hi"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span>
-          <span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-dark"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span>
-          <span></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span></span>
-          <span></span><span></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span></span><span></span>
-          <span></span><span></span><span></span><span class="px-on"></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
+        <svg class="pixel-lock-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" onclick="showKeypad()">
+          <path fill="#e39a68" d="M5 2h6v1h1v2h-1V3H5v2H4V3h1z"/>
+          <path fill="#f6c79e" d="M3 6h10v1h1v4h-1v2h-2v1H5v-1H3v-2H2V7h1z"/>
+          <path fill="#d88652" d="M12 7h1v4h-1v2h-2v1H6v-1h4v-1h2z"/>
+          <path fill="#8c2b38" d="M6 8h1v1H6zm3 0h1v1H9zm-2 1h2v1H7zm1 1h1v1H8z"/>
+        </svg>
         <div class="lock-title">Tap the lock to continue</div>
       </div>
       <div id="lock-pad" style="display:none;">
-        <div class="pixel-heart-lock">
-          <span></span><span class="px-on"></span><span class="px-on"></span><span></span><span class="px-on"></span><span class="px-on"></span><span></span>
-          <span class="px-on"></span><span class="px-hi"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span>
-          <span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-dark"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span>
-          <span></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span></span>
-          <span></span><span></span><span class="px-on"></span><span class="px-on"></span><span class="px-on"></span><span></span><span></span>
-          <span></span><span></span><span></span><span class="px-on"></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
+        <svg class="pixel-lock-svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <path fill="#e39a68" d="M5 2h6v1h1v2h-1V3H5v2H4V3h1z"/>
+          <path fill="#f6c79e" d="M3 6h10v1h1v4h-1v2h-2v1H5v-1H3v-2H2V7h1z"/>
+          <path fill="#d88652" d="M12 7h1v4h-1v2h-2v1H6v-1h4v-1h2z"/>
+          <path fill="#8c2b38" d="M6 8h1v1H6zm3 0h1v1H9zm-2 1h2v1H7zm1 1h1v1H8z"/>
+        </svg>
         <div class="lock-title">Enter next year number to unlock last message</div>
         <div id="code-display" class="code-display"></div>
         <div class="keypad">
@@ -284,7 +284,11 @@
         </div>
       </div>
       <div id="lock-open" style="display:none;">
-        <div style="font-size:50px;color:#b86843;">♥</div>
+        <svg class="pixel-lock-svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <path fill="#e39a68" d="M10 1h2v1h1v3h-1V2h-2z"/>
+          <path fill="#f6c79e" d="M3 6h10v1h1v4h-1v2h-2v1H5v-1H3v-2H2V7h1z"/>
+          <path fill="#8c2b38" d="M7 9h2v2H7z"/>
+        </svg>
         <div class="lock-title">Here your last message await</div>
         <button class="btn-view-msg" onclick="goToEnd()">View last message</button>
       </div>
@@ -294,12 +298,16 @@
   <section id="screen-end" class="screen">
     <div class="end-page">
       <div id="second-message" class="urdu-lines"></div>
-      <div class="end-action-wrap">
-        <div id="end-heart" class="end-heart" onclick="triggerOnceAgain()">♥</div>
-        <div id="once-again-text" class="once-again-text">Once again Happy New Year janem ♥</div>
-        <button id="btn-again" class="btn-again" onclick="closeIntoHeart()">Again</button>
-      </div>
+      <div class="end-heart" onclick="goToFinalWish()">♥</div>
     </div>
+  </section>
+
+  <section id="screen-final-wish" class="screen">
+    <div id="final-wish-card" class="final-wish-card">
+      <div class="maroon-hearts-pair">♥ ♥</div>
+      <div class="final-wish-title">HAPPY NEW YEAR<br>JANEM</div>
+    </div>
+    <button id="btn-again-final" class="btn-again-final" onclick="replayCard()">Again</button>
   </section>
   <script>
     const FIRST_MSG = `Happy New Year 2027...🥳🎉... JAAN E JAHAN...♥✨\n\nKuch log zindagi mein aatey hain aur waqt ke sath dhundhla jatey hain, lekin ap wo haseen ehsaas hain joo har guzartey din ke sath dil mein aur bhi gehra hota jata hai...🫠🫀... Naya saal shurou hone wala hai, aur is naye safar mein ager mere paas koi sab se khoobsurat khuwahish hai, to wo sirf apki khushi, apka sukoon aur apka sath hai...🥹🫂\n\nAp sirf meri pasand nahi hain janem, ap meri rooh ka wo sukoon hain jis ke bagair har khushi adhoori lagti hai...😐🥀\n\nSaal badal jate hain, waqt ki raftar badal jati hai...👀\n\nPar ap se jurri har baat dil ko aur bhi sukoon de jati hai...🥹\n\nDua hai 2027 apke liye wo saari khushiyan le aaye...🤌🏻\n\nJin ki khuwahish apki aankhein khamoshi se karti hain...🫠🫀\n\nApki aik muskurahat mere purey din ki thakan mita deti hai... Chahey din kitna bhi mushkil kyun na ho, apka khyaal aatey hi dil ko ajeeb si tasalli mil jaati hai...🥹❤ Mein hamesha Allah pak se yahi dua karti hon ke naya saal apke liye kamyabiyon ke darwaze kholey, apki zindagi se har gham aur pareshani ko dour kar de, aur apke chehrey ki ye pyaari si muskurahat hamesha salamat rakhe...🤲🏻🥰\n\nAp ho to har subah mein aik naya noor hai...🌝\n\nApke naam se hi mera har gham dour hai...🤌🏻\n\nNaya saal mubarak ho uss anmol shakhs ko...👉🏻👈🏻😗\n\nJis ki wafa aur mohabbat pe mujhey sab se zyada guroor hai...🥹💗\n\nChahey hamarey darmiyan kitni bhi doriyan hon ya zindagi ki kitni bhi masroofiyat, meri duaon mein hamesha sab se pehley apka naam hi rahey ga... Ap hamesha khush rahein, aabad rahein, aur apna buhut zyadaaaaaaa khyaal rakhein... Kion ke ap kisi ke liye bohat zyada khaas hain...🫠🫀🫂\n\nHappy New Year 2027 once again... You are my favorite blessing, today and always... May this new year bring you endless peace, true happiness, and everything your heart quietly prays for... 🫶🏻🥹🌷💍💌🫠❤️✨🫂`;
@@ -312,7 +320,7 @@
     function playClick(){ const c=ctx(); if(!c) return; const o=c.createOscillator(),g=c.createGain(); o.type='triangle'; o.frequency.setValueAtTime(520,c.currentTime); o.frequency.exponentialRampToValueAtTime(190,c.currentTime+0.045); g.gain.setValueAtTime(0.08,c.currentTime); g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.05); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.055); }
     function playPaper(){ const c=ctx(); if(!c) return; const n=c.sampleRate*0.14,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(n*0.45)); const s=c.createBufferSource(); s.buffer=b; const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800; const g=c.createGain(); g.gain.value=0.12; s.connect(f); f.connect(g); g.connect(c.destination); s.start(); }
     function playPop(){ const c=ctx(); if(!c) return; const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(280,c.currentTime); o.frequency.exponentialRampToValueAtTime(60,c.currentTime+0.09); g.gain.setValueAtTime(0.28,c.currentTime); g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.1); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.11); }
-    function playFirework(){ const c=ctx(); if(!c) return; const n=c.sampleRate*0.35,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2); const s=c.createBufferSource(); s.buffer=b; const h=c.createBiquadFilter(); h.type='highpass'; h.frequency.value=900; const g=c.createGain(); g.gain.value=0.12; s.connect(h); h.connect(g); g.connect(c.destination); s.start(); }
+    function playFirework(){ const c=ctx(); if(!c) return; const n=c.sampleRate*0.38,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.1); const s=c.createBufferSource(); s.buffer=b; const h=c.createBiquadFilter(); h.type='highpass'; h.frequency.value=850; const g=c.createGain(); g.gain.value=0.14; s.connect(h); h.connect(g); g.connect(c.destination); s.start(); }
     function playChime(){ const c=ctx(); if(!c) return; [660,880].forEach((f,i)=>{ const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(f,c.currentTime+i*0.12); g.gain.setValueAtTime(0.001,c.currentTime+i*0.12); g.gain.linearRampToValueAtTime(0.09,c.currentTime+i*0.12+0.03); g.gain.exponentialRampToValueAtTime(0.0008,c.currentTime+i*0.12+0.55); o.connect(g); g.connect(c.destination); o.start(c.currentTime+i*0.12); o.stop(c.currentTime+i*0.12+0.6); }); }
 
     function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
@@ -328,9 +336,10 @@
       const cols=['#f7d6c8','#f3b8c8','#f8e3a1','#d8ece8','#fff4d6'];
       for(let i=0;i<65;i++){ const a=Math.random()*Math.PI*2,sp=2+Math.random()*9; parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.5,r:i%3===0?7+Math.random()*6:2+Math.random()*3.5,b:i%3===0,c:cols[i%cols.length],a:1,d:0.012+Math.random()*0.012}); }
     }
-    function firework(){
+    function firework(colorful){
       playFirework(); const x=Math.random()*canvas.width,y=Math.random()*canvas.height*0.65;
-      for(let i=0;i<36;i++){ const a=(Math.PI*2*i)/36,sp=1.5+Math.random()*4.5; parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:2+Math.random()*2.2,b:false,c:i%2?'#fff2d6':'#f3d4a6',a:1,d:0.018+Math.random()*0.012}); }
+      const palette = colorful ? ['#ff4d6d','#ffd166','#06d6a0','#4cc9f0','#c77dff','#ff9f1c'] : ['#fff2d6','#f3d4a6'];
+      for(let i=0;i<38;i++){ const a=(Math.PI*2*i)/38,sp=1.5+Math.random()*4.8; parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:2+Math.random()*2.4,b:false,c:palette[i%palette.length],a:1,d:0.018+Math.random()*0.012}); }
     }
     (function loop(){
       fctx.clearRect(0,0,canvas.width,canvas.height);
@@ -348,7 +357,7 @@
       });
       showScreen('screen-balloons');
     }
-    function goToCeleb(){ showScreen('screen-celebration'); firework(); clearInterval(fwTimer); fwTimer=setInterval(firework,1100); }
+    function goToCeleb(){ showScreen('screen-celebration'); firework(false); clearInterval(fwTimer); fwTimer=setInterval(()=>firework(false),1100); }
     function goToLock(){ clearInterval(fwTimer); playClick(); code=''; document.getElementById('code-display').textContent=''; document.getElementById('lock-init').style.display='block'; document.getElementById('lock-pad').style.display='none'; document.getElementById('lock-open').style.display='none'; showScreen('screen-lock'); }
 
     let code='';
@@ -356,38 +365,32 @@
     function pressKey(d){ playClick(); if(code.length>=4) return; code+=d; document.getElementById('code-display').textContent=code; if(code==='2027'){ playChime(); setTimeout(()=>{ document.getElementById('lock-pad').style.display='none'; document.getElementById('lock-open').style.display='block'; },280); } else if(code.length===4){ setTimeout(clearCode,450); } }
     function backKey(){ playClick(); code=code.slice(0,-1); document.getElementById('code-display').textContent=code; }
     function clearCode(){ code=''; document.getElementById('code-display').textContent=''; }
+    function goToEnd(){ playPaper(); showScreen('screen-end'); }
 
-    function goToEnd(){
-      playPaper();
-      const h = document.getElementById('end-heart');
-      const txt = document.getElementById('once-again-text');
-      const btn = document.getElementById('btn-again');
-      h.style.display = 'inline-block';
-      txt.textContent = 'Once again Happy New Year janem ♥';
-      txt.style.fontSize = '24px';
-      txt.style.transform = '';
-      txt.style.opacity = '1';
-      txt.classList.remove('show');
+    function goToFinalWish(){
+      playChime();
+      const card = document.getElementById('final-wish-card');
+      const btn = document.getElementById('btn-again-final');
+      card.classList.remove('closing-heart');
+      card.style.display = 'block';
       btn.classList.remove('show');
-      showScreen('screen-end');
+      showScreen('screen-final-wish');
+      firework(true);
+      clearInterval(fwTimer);
+      fwTimer = setInterval(()=>firework(true), 850);
+      setTimeout(()=>{
+        card.classList.add('closing-heart');
+        setTimeout(()=>{
+          clearInterval(fwTimer);
+          card.style.display = 'none';
+          btn.classList.add('show');
+        }, 880);
+      }, 3600);
     }
 
-    function triggerOnceAgain(){
+    function replayCard(){
       playChime();
-      document.getElementById('end-heart').style.display = 'none';
-      document.getElementById('once-again-text').classList.add('show');
-      document.getElementById('btn-again').classList.add('show');
-    }
-
-    function closeIntoHeart(){
-      playChime();
-      const btn = document.getElementById('btn-again');
-      const txt = document.getElementById('once-again-text');
-      btn.classList.remove('show');
-      txt.textContent = '♥';
-      txt.style.fontSize = '68px';
-      setTimeout(() => { txt.style.transform = 'scale(0.05)'; txt.style.opacity = '0'; }, 80);
-      setTimeout(() => { showScreen('screen-intro'); }, 820);
+      showScreen('screen-intro');
     }
   </script>
 </body>
